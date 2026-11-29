@@ -1,7 +1,7 @@
 # APIEMS 2026 発表原稿（英語版 v2）
 
 対象のスライドは `APIEMS2026_presentation_v2.pptx` の本編（1〜25 枚目）です。
-全体で約 1,263 語あり，1 分 120 語で読むと約 11 分 00 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
+全体で約 1,262 語あり，1 分 120 語で読むと約 11 分 00 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
 各スライドの見出しの秒数は同じ速さで数えた目安で，累計はそこまでの合計です。
 
 **通しで計るときの区切り**
@@ -133,7 +133,7 @@ Our stability-inducing operators use path relinking, PR. Usually, PR links two g
 
 〔右の例〕In this example on one machine, the current sequence has D equal to four. Swapping J4 and J3 gives D equal to two, and swapping J3 and J2 reaches S p.
 
-〔左の図〕PR returns the solution with the smallest F on this path. PR-k is a lighter version to reduce computation time. It does not evaluate the intermediate solutions on the path. It makes k swaps and applies local search to the resulting solution.
+〔左の図〕PR returns the solution with the smallest F on this path. PR-k is a lighter version to reduce computation time. It does not evaluate the solutions on the path. It makes k swaps and applies local search to the resulting solution.
 
 ## 15. Compared Methods and Hypothesis Tests（約 30 秒・累計 7:20）
 
@@ -145,7 +145,7 @@ We test both hypotheses on high-stability HV. Hypothesis 1 is supported if ILS s
 
 Now, the computational experiments.
 
-## 17. Experimental Setup（約 10 秒・累計 7:35）
+## 17. Experimental Setup（約 10 秒・累計 7:30）
 
 We built eight scenarios by delaying a single operation in five benchmark instances, and ran each method ten times at each of the ten weights.
 
