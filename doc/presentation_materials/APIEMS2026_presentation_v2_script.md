@@ -1,15 +1,15 @@
 # APIEMS 2026 発表原稿（英語版 v2）
 
 対象のスライドは `APIEMS2026_presentation_v2.pptx` の本編（1〜25 枚目）です。
-全体で約 1,262 語あり，1 分 120 語で読むと約 11 分 00 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
+全体で約 1,260 語あり，1 分 120 語で読むと約 11 分 00 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
 各スライドの見出しの秒数は同じ速さで数えた目安で，累計はそこまでの合計です。
 
 **通しで計るときの区切り**
 
 | 区切り | 累計の目安 |
 |---|---|
-| 10 枚目：1 章（仮説）の終わり | 4:30 |
-| 15 枚目：2 章（比較手法と検定）の終わり | 7:20 |
+| 10 枚目：1 章（仮説）の終わり | 4:25 |
+| 15 枚目：2 章（比較手法と検定）の終わり | 7:15 |
 | 21 枚目：3 章（追加の評価）の終わり | 10:05 |
 | 24 枚目：最後（限界と今後の課題） | 11:00 |
 
@@ -59,7 +59,7 @@ With two objectives, there is no single best solution. Both objectives are minim
 
 A solution is non-dominated if no other solution is better in both objectives. In the figure, nothing lies to its lower left. These solutions form the Pareto front.
 
-We measure the quality of a front by the hypervolume, HV. It is the area dominated by the front, up to a reference point. A larger HV means a better front.
+We measure the quality of a front by HV. It is the area dominated by the front, up to a reference point. A larger HV means a better front.
 
 ## 6. Focus and Evaluation Metric: High-Stability HV（約 30 秒・累計 2:20）
 
@@ -93,7 +93,7 @@ Second, methods are compared by scalar values at a few weights, or by the HV of 
 
 Third, there is no operator that creates highly stable solutions.
 
-## 10. Hypotheses（約 30 秒・累計 4:30）
+## 10. Hypotheses（約 30 秒・累計 4:25）
 
 We set two hypotheses.
 
@@ -117,7 +117,7 @@ Stability is measured by the sequence deviation D, the sum of rank differences f
 
 We combine the makespan and D into a weighted sum F, sweep the weight lambda, and evaluate all non-dominated solutions by HV.
 
-## 13. Trajectory-Based vs. Population-Based Search（約 40 秒・累計 5:55）
+## 13. Trajectory-Based vs. Population-Based Search（約 40 秒・累計 5:50）
 
 We compare one method from each structure.
 
@@ -135,7 +135,7 @@ Our stability-inducing operators use path relinking, PR. Usually, PR links two g
 
 〔左の図〕PR returns the solution with the smallest F on this path. PR-k is a lighter version to reduce computation time. It does not evaluate the solutions on the path. It makes k swaps and applies local search to the resulting solution.
 
-## 15. Compared Methods and Hypothesis Tests（約 30 秒・累計 7:20）
+## 15. Compared Methods and Hypothesis Tests（約 30 秒・累計 7:15）
 
 For each of ILS and Memetic, we use three versions: without operators, with PR-k, and with PR. That makes six methods.
 
@@ -149,7 +149,7 @@ Now, the computational experiments.
 
 We built eight scenarios by delaying a single operation in five benchmark instances, and ran each method ten times at each of the ten weights.
 
-## 18. High-Stability HV: Pareto Fronts in Scenario ta21L（約 35 秒・累計 8:10）
+## 18. High-Stability HV: Pareto Fronts in Scenario ta21L（約 35 秒・累計 8:05）
 
 First, the Pareto fronts in scenario ta21L. The star marks S p, and the shaded area is the high-stability region.
 
@@ -183,11 +183,11 @@ In terms of the final value, however, the operators raise that of Memetic to the
 
 Most other scenarios also show the same tendency.
 
-## 22. Outline (Part 4)（約 5 秒・累計 10:10）
+## 22. Outline (Part 4)（約 5 秒・累計 10:05）
 
 Finally, the conclusions.
 
-## 23. Summary（約 35 秒・累計 10:45）
+## 23. Summary（約 35 秒・累計 10:40）
 
 To summarize.
 
