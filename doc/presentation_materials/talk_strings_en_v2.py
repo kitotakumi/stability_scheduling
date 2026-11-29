@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""英語版 v2（build_pptx_en_v2.py）の言い回し。英語版（talk_strings_en.py）の訳のうち，本文を句に縮めるものだけを
-「英語版の訳 → v2 の訳」で置き換える（キーを英語にしておくと，日本語の文を書き写さずに済む）。
+"""英語版 v2（build_pptx_en_v2.py）の言い回し。英語版（talk_strings_en.py）の訳のうち，本文を句に縮めるものと
+語を言い換えるものだけを「英語版の訳 → v2 の訳」で置き換える（キーを英語にしておくと，日本語の文を書き写さずに済む）。
 
 方針（英語の発表としての組み直し）:
   - 本文は句で書き，文は口で言う。1 項目は 1〜2 行，項目は 3 つ程度まで
@@ -8,7 +8,7 @@
     短い節で書く
   - 結論を先に置き，理由を後ろに付ける（「〜なので〜」の形を避ける）
   - 図が示していることを本文で言い直さない
-  - 図・表は英語版と同じ。スライドの構成・題名と予備スライドの変更は build_pptx_en_v2.py に書く
+  - 図・表は英語版と同じ。スライドの構成・題名と予備スライドの組み立ての変更は build_pptx_en_v2.py に書く
 """
 
 REPLACE = {
@@ -115,6 +115,15 @@ REPLACE = {
         "→ Operators help **only where the search without them falls short of the best value**",
 
     # 追加の評価（全域 HV の推移）は build_pptx_en_v2.py の s_anytime で組む
+
+    # ---------------------------------------------------------------- 予備：安定性誘導演算子の設計
+    # k を変える理由は，本編の仮説 2 の理由の行と同じく produce で言う
+    "**Why $k$ varies in PR-$k$**: when $k$ equals $d$ the solution returns all the way to $S_p$, and when "
+    "$k$ is small it stays near the current solution, so repeating with varying $k$ yields solutions over "
+    "a broad range between the current solution and $S_p$":
+        "**Why $k$ varies in PR-$k$**: when $k$ equals $d$ the solution returns all the way to $S_p$, and when "
+        "$k$ is small it stays near the current solution, so repeating with varying $k$ produces solutions "
+        "over a broad range between the current solution and $S_p$",
 }
 
 
