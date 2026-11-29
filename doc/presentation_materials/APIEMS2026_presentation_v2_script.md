@@ -99,7 +99,7 @@ We set two hypotheses.
 
 Hypothesis 1: trajectory-based search has a larger high-stability HV than population-based search. This is because crossover jumps far from S p, while trajectory-based search changes S p little by little.
 
-Hypothesis 2: stability-inducing operators raise the high-stability HV of population-based search. They move solutions toward S p, and yield small-change solutions on the way.
+Hypothesis 2: stability-inducing operators raise the high-stability HV of population-based search. They move solutions toward S p, and produce small-change solutions on the way.
 
 ## 11. Outline (Part 2)（約 5 秒・累計 4:30）
 

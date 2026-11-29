@@ -67,7 +67,7 @@ REPLACE = {
     "Equipping **population-based search** with a move toward $S_p$ (a **stability-inducing operator**) "
     "yields small-change solutions on the way, so **its high‑stability HV rises**":
         "**Stability-inducing operators raise the**\v**high-stability HV of population-based search**\n"
-        "– they move solutions toward $S_p$, yielding\vsmall-change solutions on the way",
+        "– they move solutions toward $S_p$, producing\vsmall-change solutions on the way",
 
     # ---------------------------------------------------------------- 問題設定
     "In an $n$-job, $m$-machine job-shop scheduling\nproblem (JSSP), a single operation is delayed (by $Δ$)":
