@@ -9,12 +9,15 @@ Text に文字列が入るところ（Text.set_text）で行うので，軸の�
 
 出力は v1・v2 の図と同じ名前に _en を付けたもの（例：concept_hv_v2_en.png）。英語にすると文字の置き場所が
 合わなくなる図は，仮説の 2 枚をこのファイルで描き直し，ta21L のフロントは保存の直前に帯の名前の大きさだけ直す（FIXES）。
+英語版 v2（build_pptx_en_v2.py）の追加の評価に貼る 4 シナリオの全域 HV の推移（anytime4_v2_en.png）は，
+日本語版にない図なので，このファイルの fig_anytime4 で描く。
 usage: python make_talk_figures_en.py [--no-data]   # --no-data は模式図だけ作る
 """
 import sys
 
 import matplotlib.pyplot as plt
 import matplotlib.text as mtext
+from matplotlib.lines import Line2D
 
 import make_talk_figures as F
 import make_talk_figures_v2 as F2
@@ -109,6 +112,46 @@ def fig_concept_h(stage):
     F.save(fig, out)
 
 
+ANYTIME4 = ('ta21_ta21_delay97', 'ta21_ta21_high', 'la36_la36_small', 'la36_la36_large')
+
+
+def fig_anytime4(M, probs=ANYTIME4):
+    """英語版 v2 の追加の評価：2 つの問題（ta21・la36）の外乱小・大の 4 シナリオの全域 HV の推移を 2×2 に並べる。
+    線種・色・凡例は ta21L の推移（v2 の fig_anytime_v2）と同じ。縦軸は 4 つで共通（0〜1.22）にし，横軸（経過時間）は
+    シナリオごとの範囲で打ち切る。スライドに貼る大きさ（幅 8.05 × 高さ 5.6 インチ）で描くので，文字の大きさが
+    そのままスライド上の pt になる。縦軸の名前は図の左端に置き，目盛りの数字との間を詰めて，図の幅を線に回す。"""
+    style_ = [('ils_baseline', F.C_ILS, '-'), ('ils_repair', F.C_ILS, (0, (5, 2))),
+              ('ils_pr', F.C_ILS, (0, (0.6, 2.2))),
+              ('memetic_ls', F.C_MEM, '-'), ('memetic_repair', F.C_MEM, (0, (5, 2))),
+              ('memetic_pr', F.C_MEM, (0, (0.6, 2.2)))]
+    methods = [k for k, _c, _s in style_]
+    fig, axes = plt.subplots(2, 2, figsize=(8.05, 5.6), sharey=True)
+    for ax, prob in zip(axes.flat, probs):
+        t, cur = M._anytime_curves(prob, methods + ['ga'])
+        for key, color, ls in style_:
+            ax.plot(t, cur[key][0], color=color, ls=ls, lw=2.9, dash_capstyle='round')
+        ax.set_xscale('log')
+        ax.set_xlim(t[0], M._anytime_cut(t, cur))
+        ax.set_ylim(0, 1.22)
+        ax.set_yticks([0, 0.5, 1.0])
+        ax.set_title(F.TAG[prob], loc='left', fontsize=18, pad=4)
+        ax.grid(alpha=0.25)
+        ax.tick_params(labelsize=15)
+        F.despine(ax)
+    fig.supxlabel('経過時間 [s]（対数）', fontsize=17, y=0.012)
+    fig.supylabel('全域 HV', fontsize=17, x=0.0)
+    # 凡例は色（探索構造）→ 線種（演算子）の順に 1 行で，4 つの図の上に置く
+    gray = '#55606B'
+    hs = [Line2D([], [], color=F.C_ILS, lw=2.6), Line2D([], [], color=F.C_MEM, lw=2.6),
+          Line2D([], [], color=gray, lw=2.4), Line2D([], [], color=gray, lw=2.4, ls=(0, (5, 2))),
+          Line2D([], [], color=gray, lw=2.4, ls=(0, (0.6, 2.2)), dash_capstyle='round')]
+    fig.legend(hs, ['ILS', 'Memetic', '演算子なし', '＋PR-$k$', '＋PR'], loc='upper center', ncol=5,
+               frameon=False, fontsize=15.5, handlelength=2.0, handletextpad=0.4, columnspacing=1.0,
+               bbox_to_anchor=(0.53, 1.0))
+    F.tight(fig, pad=0.3, rect=(0.0, 0.02, 1, 0.93), h_pad=0.8, w_pad=0.8)
+    F.save(fig, 'anytime4_v2.png')
+
+
 def run(fn, *a, **k):
     _where['fn'] = fn.__name__
     return fn(*a, **k)
@@ -132,6 +175,7 @@ if __name__ == '__main__':
         run(F2.fig_highstab_v2, S_)
         run(F2.fig_highstab4_v2, S_)
         run(F2.fig_anytime_v2, M)
+        run(fig_anytime4, M)        # 英語版 v2 の追加の評価（4 シナリオの推移）
         run(F.fig_anytime, M, S_)   # 予備の代表 2 シナリオの推移
     if MISSING:
         print('対訳のない日本語（talk_strings_en.py の FIGURES に足す）:')

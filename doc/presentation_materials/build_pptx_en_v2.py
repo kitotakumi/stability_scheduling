@@ -2,8 +2,9 @@
 """APIEMS 2026（釜山）発表の英語版 v2：英語の発表として組み直した版を生成する。
 
 英語版（build_pptx_en.py）は日本語版の文をそのまま英訳しているので，本文が長い文になっている。
-v2 は英語の発表の作りに合わせ，本文を句に縮めて文字を減らす（文は口で言う）。図・表は英語版と同じで，本編には
-AUC を説明するスライドを置かない。英語版の出力（APIEMS2026_presentation.pptx）は変えない。
+v2 は英語の発表の作りに合わせ，本文を句に縮めて文字を減らす（文は口で言う）。図・表は追加の評価の全域 HV の推移
+（4 シナリオの図）を除いて英語版と同じで，本編には AUC を説明するスライドを置かない。英語版の出力
+（APIEMS2026_presentation.pptx）は変えない。
 
 英語版からの変更:
   - 本文の文を句にする（言い回しは talk_strings_en_v2.py。英語版の訳を v2 の訳に置き換えてから組む）
@@ -12,9 +13,10 @@ AUC を説明するスライドを置かない。英語版の出力（APIEMS2026
   - 比較する手法と仮説の判定・実験設定：本編では参考の GA（局所探索なし）を挙げない（GA の結果は予備にだけ
     出てくる）。手法の表の下の GA の注を置かず，計算予算は ILS 系と Memetic 系だけを書く
   - 高安定 HV：演算子の効果：ILS の向上の Holm 補正後の有意性を，本文でなく図の下の注に書く
-  - 追加の評価：AUC を説明するスライドを置かず，全域 HV の推移のスライド 1 枚にする。ta21L の推移から立ち上がりの
-    速さと最終値を読み，「ほかのシナリオも大半が同じ傾向」の 1 行を置く（AUC による全 8 シナリオの集計は予備の
-    集計表。このファイルの関数）。3 章の章扉の項目もこれに合わせる
+  - 追加の評価：AUC を説明するスライドを置かず，全域 HV の推移のスライド 1 枚にする。2 つの問題（ta21・la36）の
+    外乱小・大の 4 シナリオの推移を 2×2 で示して，4 つに共通する立ち上がりの速さと最終値を読み，「ほかのシナリオも
+    大半が同じ傾向」の 1 行を置く（AUC による全 8 シナリオの集計は予備の集計表。このファイルの関数）。
+    3 章の章扉の項目もこれに合わせる
   - 予備の評価指標の詳細：AUC の項目で文献 [20] を引く（本編では AUC を説明しないので，AUC の文献はここで引く）
   - 仮説：主張を太字で書き，理由は字下げした一段小さい「– 」の行で添える
 
@@ -84,29 +86,30 @@ def s_focus():
 
 
 def s_anytime():
-    """追加の評価（3 章）。全域 HV の推移の図は英語版と同じで，右の列は ta21L（左の図）の読み取りを，立ち上がりの
-    速さと最終値の 1 項目ずつで書き，最後に「ほかのシナリオも大半が同じ傾向」の 1 行を置く。AUC は本編で説明しない
-    （AUC による全 8 シナリオの集計と AUC の定義は予備）。"""
+    """追加の評価（3 章）。左に 2 つの問題（ta21・la36）の外乱小・大の 4 シナリオの全域 HV の推移を 2×2 で置き
+    （make_talk_figures_en.py の fig_anytime4。図の高さは本文の下端まで），右の列に 4 つに共通する読み取りを，
+    立ち上がりの速さと最終値の 1 項目ずつで書き，最後に「ほかのシナリオも大半が同じ傾向」の 1 行を置く。
+    右の列は最も長い行が収まる幅まで詰め，残りを図に回す。AUC は本編で説明しない（AUC による全 8 シナリオの
+    集計と AUC の定義は予備）。"""
     s = B.slide_frame("Additional Evaluation: Overall HV over Time",
                       "The best method differs by aspect: ILS in the speed of rise, Memetic + operators in the final "
                       "overall HV", S.SEC3)
-    fw = 5.5
-    B.pic(s, "anytime_ta21L_v2.png", ML, TOP, w=fw)
-    rx = ML + 5.9
+    fx, fw = ML - 0.05, 8.05   # 縦軸の名前の左端を，他の図のスライドと同じく本文の左端より少し外に出す
+    B.pic(s, "anytime4_v2_en.png", fx, TOP, w=fw)   # 英語版にだけある図なので _en の名前で貼る
+    rx = fx + fw + 0.3
     rw = SW - ML - rx
     B._text(s, rx, TOP, rw, 0.42, "Speed of rise", FS_HEAD, color=B.BLUE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    B._bul(s, rx, TOP + 0.5, rw, ["In **ta21L**, ILS rises fastest; Memetic lags,\nslowed further by the operators"],
+    B._bul(s, rx, TOP + 0.5, rw, ["ILS rises first; Memetic lags,\nslowed further by the operators"],
            size=FS_BODY, gap=6)
     B._divider(s, rx, TOP + 1.3, rw)
     B._text(s, rx, TOP + 1.47, rw, 0.42, "Final value", FS_HEAD, color=B.BLUE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    B._bul(s, rx, TOP + 1.97, rw,
-           ["In **ta21L**, the operators lift Memetic's final\nvalue to the top; ILS barely changes"],
+    B._bul(s, rx, TOP + 1.97, rw, ["The operators lift Memetic's\nfinal value to the top;\nILS barely changes"],
            size=FS_BODY, gap=6)
-    B._divider(s, rx, TOP + 2.77, rw)
-    B._text(s, rx, TOP + 2.94, rw, 0.42, "→ Most other scenarios show **the same tendency**", FS_BODY,
-            color=B.INK, emph=B.BLUE, anchor=MSO_ANCHOR.MIDDLE)
-    B._text(s, ML, BOT - 0.36, fw, 0.36, "Results for all 8 scenarios are in the backup slides", FS_NOTE,
-            color=B.MUTE)
+    B._divider(s, rx, TOP + 3.1, rw)
+    # 2 行目は「→ 」の後ろにそろえる
+    tb, tf = B.add_textbox(s, rx, TOP + 3.27, rw, 0.9)
+    B._paras(tf, [("→ Most other scenarios also", FS_BODY, 0), ("show **the same tendency**", FS_BODY, 0)])
+    tf.paragraphs[1]._p.get_or_add_pPr().set("marL", str(int(Pt(B._text_pt("→ ", FS_BODY)))))
 
 
 def _holm_note(slide):

@@ -1,7 +1,7 @@
 # APIEMS 2026 発表原稿（英語版 v2）
 
 対象のスライドは `APIEMS2026_presentation_v2.pptx` の本編（1〜25 枚目）です。
-全体で約 1,243 語あり，1 分 120 語で読むと約 10 分 50 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
+全体で約 1,248 語あり，1 分 120 語で読むと約 10 分 50 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
 各スライドの見出しの秒数は同じ速さで数えた目安で，累計はそこまでの合計です。
 
 **通しで計るときの区切り**
@@ -10,7 +10,7 @@
 |---|---|
 | 10 枚目：1 章（仮説）の終わり | 4:25 |
 | 15 枚目：2 章（比較手法と検定）の終わり | 7:10 |
-| 21 枚目：3 章（追加の評価）の終わり | 9:55 |
+| 21 枚目：3 章（追加の評価）の終わり | 10:00 |
 | 24 枚目：最後（限界と今後の課題） | 10:50 |
 
 **読み方**
@@ -173,15 +173,15 @@ ILS is already near the best value in six of the eight scenarios, and improves o
 
 So the operators help only where the search without them falls short of the best value.
 
-## 21. Additional Evaluation: Overall HV over Time（約 40 秒・累計 9:55）
+## 21. Additional Evaluation: Overall HV over Time（約 40 秒・累計 10:00）
 
-〔左の図〕Apart from the hypotheses, this figure shows the overall HV, the quality of the whole front, over computation time.
+〔左の図〕Apart from the hypotheses, this figure shows the overall HV, the quality of the whole front, over computation time, in four scenarios.
 
-In ta21L, ILS rises fastest. Memetic lags, and the operators slow it further, because they add computation time.
+In all four, ILS rises first. Memetic lags, and the operators slow it further, because they add computation time.
 
 In terms of the final value, however, the operators lift Memetic to the top, while ILS barely changes.
 
-Most other scenarios show the same tendency. So the best method depends on whether speed or the final value matters.
+Most other scenarios also show the same tendency. So the best method depends on whether speed or the final value matters.
 
 ## 22. Outline (Part 4)（約 5 秒・累計 10:00）
 
