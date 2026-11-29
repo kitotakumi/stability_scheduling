@@ -14,9 +14,8 @@ v2 は英語の発表の作りに合わせ，本文を句に縮めて文字を�
     出てくる）。手法の表の下の GA の注を置かず，計算予算は ILS 系と Memetic 系だけを書く
   - 高安定 HV：演算子の効果：ILS の向上の Holm 補正後の有意性を，本文でなく図の下の注に書く
   - 追加の評価：AUC を説明するスライドを置かず，全域 HV の推移のスライド 1 枚にする。2 つの問題（ta21・la36）の
-    外乱小・大の 4 シナリオの推移を 2×2 で示して，4 つに共通する立ち上がりの速さと最終値を読み，「ほかのシナリオも
-    大半が同じ傾向」の 1 行を置く（AUC による全 8 シナリオの集計は予備の集計表。このファイルの関数）。
-    3 章の章扉の項目もこれに合わせる
+    外乱小・大の 4 シナリオの推移を 2×2 で示して，4 つに共通する立ち上がりの速さと最終値を読む（AUC による
+    全 8 シナリオの集計は予備の集計表。このファイルの関数）。3 章の章扉の項目もこれに合わせる
   - 予備の評価指標の詳細：AUC の項目で文献 [20] を引く（本編では AUC を説明しないので，AUC の文献はここで引く）
   - 仮説：主張を太字で書き，理由は字下げした一段小さい「– 」の行で添える
 
@@ -88,9 +87,9 @@ def s_focus():
 def s_anytime():
     """追加の評価（3 章）。左に 2 つの問題（ta21・la36）の外乱小・大の 4 シナリオの全域 HV の推移を 2×2 で置き
     （make_talk_figures_en.py の fig_anytime4。図の高さは本文の下端まで），右の列に 4 つに共通する読み取りを，
-    立ち上がりの速さと最終値の 1 項目ずつで書き，最後に「ほかのシナリオも大半が同じ傾向」の 1 行を置く。
-    右の列は最も長い行が収まる幅まで詰め，残りを図に回す。AUC は本編で説明しない（AUC による全 8 シナリオの
-    集計と AUC の定義は予備）。"""
+    立ち上がりの速さと最終値の 1 項目ずつで書く。ほかのシナリオも大半が同じ傾向であることは，4 つの図が
+    共通の傾向を示すので書かず，口で言う。右の列は最も長い行が収まる幅まで詰め，残りを図に回す。AUC は本編で
+    説明しない（AUC による全 8 シナリオの集計と AUC の定義は予備）。"""
     s = B.slide_frame("Additional Evaluation: Overall HV over Time",
                       "The best method differs by aspect: ILS in the speed of rise, Memetic + operators in the final "
                       "overall HV", S.SEC3)
@@ -105,11 +104,6 @@ def s_anytime():
     B._text(s, rx, TOP + 1.47, rw, 0.42, "Final value", FS_HEAD, color=B.BLUE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
     B._bul(s, rx, TOP + 1.97, rw, ["The operators lift Memetic's\nfinal value to the top;\nILS barely changes"],
            size=FS_BODY, gap=6)
-    B._divider(s, rx, TOP + 3.1, rw)
-    # 2 行目は「→ 」の後ろにそろえる
-    tb, tf = B.add_textbox(s, rx, TOP + 3.27, rw, 0.9)
-    B._paras(tf, [("→ Most other scenarios also", FS_BODY, 0), ("show **the same tendency**", FS_BODY, 0)])
-    tf.paragraphs[1]._p.get_or_add_pPr().set("marL", str(int(Pt(B._text_pt("→ ", FS_BODY)))))
 
 
 def _holm_note(slide):
