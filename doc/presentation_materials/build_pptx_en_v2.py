@@ -19,9 +19,14 @@ v2 は英語の発表の作りに合わせ，本文を句に縮めて文字を�
     全 8 シナリオの集計は予備の集計表。このファイルの関数）。3 章の章扉の項目もこれに合わせる
   - 予備の評価指標の詳細：AUC の項目で文献 [20] を引く（本編では AUC を説明しないので，AUC の文献はここで引く）
   - 仮説：主張を太字で書き，理由は字下げした一段小さい「– 」の行で添える
+  - ノート：読み上げ原稿（APIEMS2026_presentation_v2_script.md）を，スライドごとにノートに入れる。秒数・累計，
+    原稿の段落，区切り（あれば）の順に置き，組むときにノートに入れたスライドの主張の 1 文は「要点：」として末尾に
+    残す。〔 〕の合図・秒数・区切りは日本語のまま（話し手だけが見る）なので，スライドに日本語が残っていないかの
+    確かめの後に入れる
 
 前提:  python make_talk_figures_en.py を先に実行（assets/ に英語版の図を生成）。
 再生成:  python build_pptx_en_v2.py          （pptx と同名の PDF も書き出す．PDF 不要なら --no-pdf）
+         読み上げ原稿を直したときも実行し直す（ノートを原稿から作り直す。スライドが変わらなければ --no-pdf でよい）
 """
 import os
 
@@ -35,9 +40,11 @@ import build_pptx_en as E   # noqa: E402
 from build_pptx import ML, SW, TOP, BOT, FS_BODY, FS_HEAD, FS_NOTE   # noqa: E402
 from pptx.enum.text import MSO_ANCHOR   # noqa: E402
 from pptx.util import Pt   # noqa: E402
+import make_practice_pdf as P   # noqa: E402  読み上げ原稿の MD の読み込み（練習用 PDF と同じ）
 
 B, V2 = E.B, E.V2
 B.OUT = os.path.join(B.HERE, "APIEMS2026_presentation_v2.pptx")
+SCRIPT_MD = os.path.join(B.HERE, "APIEMS2026_presentation_v2_script.md")   # ノートに入れる読み上げ原稿
 
 
 def s_pareto():
@@ -216,5 +223,48 @@ B.s_hypotheses = E._after(B.s_hypotheses, _indent_reasons)
 B.s_backup_metrics = E._after(B.s_backup_metrics, _cite_auc)
 B.CHAPTERS = _chapters_v2()
 
+
+def _paragraphs(lines):
+    """原稿の MD の行を段落に分ける（空行で区切り，段落の中の改行は空白でつなぐ）。"""
+    paras, cur = [], []
+    for ln in lines + [""]:
+        s = ln.strip()
+        if s and s != "---":
+            cur.append(s)
+        elif cur:
+            paras.append(" ".join(cur).replace("**", "").replace("`", ""))
+            cur = []
+    return paras
+
+
+def _script_notes(prs, md_path=SCRIPT_MD):
+    """読み上げ原稿の MD を，スライドごとにノートへ入れる（見出し「## N. 題名」の N がスライド番号）。
+    ノートは「秒数・累計 → 原稿の段落 → 区切り（あれば）→ 要点」の順。要点は slide_frame がノートに入れた
+    スライドの主張の 1 文。原稿のないスライドのノートは変えない。"""
+    with open(md_path, encoding="utf-8") as f:
+        _preamble, slides, checkpoints = P.parse_script(f.read())
+    for n, info in sorted(slides.items()):
+        if not 1 <= n <= len(prs.slides):
+            raise RuntimeError(f"_script_notes: 原稿のスライド {n} がない（スライドは {len(prs.slides)} 枚）")
+        paras = _paragraphs(info["lines"])
+        if not paras:
+            continue
+        slide = prs.slides[n - 1]
+        key = slide.notes_slide.notes_text_frame.text.strip() if slide.has_notes_slide else ""
+        out = [f"約 {info['sec']} 秒・累計 {info['cum']}", ""] if info["sec"] else []
+        for p in paras:
+            out += [p, ""]
+        if n in checkpoints:
+            label, cum = checkpoints[n]
+            out += [f"◆ 区切り：{label}（累計の目安 {cum}）", ""]
+        if key:
+            out.append("要点：" + key)
+        slide.notes_slide.notes_text_frame.text = "\n".join(out).rstrip()
+    return len(slides)
+
+
 if __name__ == "__main__":
-    E.main()
+    E.main()   # 組んで，スライドに日本語が残っていないか確かめ，PDF を書き出す（PDF にノートは出ない）
+    n_notes = _script_notes(B.prs)
+    B.prs.save(B.OUT)
+    print(f"notes: 読み上げ原稿 {n_notes} 枚分をノートに入れた")
