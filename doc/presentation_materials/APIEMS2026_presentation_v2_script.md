@@ -1,15 +1,15 @@
 # APIEMS 2026 発表原稿（英語版 v2）
 
 対象のスライドは `APIEMS2026_presentation_v2.pptx` の本編（1〜25 枚目）です。
-全体で約 1,260 語あり，1 分 120 語で読むと約 11 分 00 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
+全体で約 1,264 語あり，1 分 120 語で読むと約 11 分 00 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
 各スライドの見出しの秒数は同じ速さで数えた目安で，累計はそこまでの合計です。
 
 **通しで計るときの区切り**
 
 | 区切り | 累計の目安 |
 |---|---|
-| 10 枚目：1 章（仮説）の終わり | 4:25 |
-| 15 枚目：2 章（比較手法と検定）の終わり | 7:15 |
+| 10 枚目：1 章（仮説）の終わり | 4:30 |
+| 15 枚目：2 章（比較手法と検定）の終わり | 7:20 |
 | 21 枚目：3 章（追加の評価）の終わり | 10:05 |
 | 24 枚目：最後（限界と今後の課題） | 11:00 |
 
@@ -37,7 +37,7 @@ Today, I'd like to present our study, Trajectory-Based and Population-Based Sear
 
 ## 2. Outline（約 5 秒・累計 0:20）
 
-This talk has four parts. Let me start with the background.
+This talk has four parts. Let me start with the background and hypotheses.
 
 ## 3. Disruptions and Rescheduling（約 20 秒・累計 0:40）
 
@@ -45,7 +45,7 @@ Disruptions such as machine breakdowns and operation delays can stop a schedule 
 
 In this study, when a disruption occurs, we revise the pre-disruption schedule. We call it the initial schedule, S p. This approach is called predictive-reactive rescheduling.
 
-## 4. Rescheduling and Stability（約 30 秒・累計 1:10）
+## 4. Rescheduling and Stability（約 30 秒・累計 1:15）
 
 〔ガント〕Changing the job order on a machine after a delay, as in this Gantt chart, can shorten the makespan.
 
@@ -93,11 +93,11 @@ Second, methods are compared by scalar values at a few weights, or by the HV of 
 
 Third, there is no operator that creates highly stable solutions.
 
-## 10. Hypotheses（約 30 秒・累計 4:25）
+## 10. Hypotheses（約 30 秒・累計 4:30）
 
 We set two hypotheses.
 
-Hypothesis 1: trajectory-based search has a larger high-stability HV than population-based search. This is because crossover jumps far from S p, while trajectory-based search changes S p little by little.
+Hypothesis 1: trajectory-based search has a larger high-stability HV than population-based search. This is because crossover makes a large change in one step, while trajectory-based search changes S p little by little.
 
 Hypothesis 2: stability-inducing operators raise the high-stability HV of population-based search. They move solutions toward S p, and produce small-change solutions on the way.
 
@@ -105,7 +105,7 @@ Hypothesis 2: stability-inducing operators raise the high-stability HV of popula
 
 Next, the problem setting and experimental design.
 
-## 12. Problem Setting（約 40 秒・累計 5:10）
+## 12. Problem Setting（約 40 秒・累計 5:15）
 
 We consider a job-shop scheduling problem in which one operation is delayed.
 
@@ -117,7 +117,7 @@ Stability is measured by the sequence deviation D, the sum of rank differences f
 
 We combine the makespan and D into a weighted sum F, sweep the weight lambda, and evaluate all non-dominated solutions by HV.
 
-## 13. Trajectory-Based vs. Population-Based Search（約 40 秒・累計 5:50）
+## 13. Trajectory-Based vs. Population-Based Search（約 40 秒・累計 5:55）
 
 We compare one method from each structure.
 
@@ -135,7 +135,7 @@ Our stability-inducing operators use path relinking, PR. Usually, PR links two g
 
 〔左の図〕PR returns the solution with the smallest F on this path. PR-k is a lighter version to reduce computation time. It does not evaluate the solutions on the path. It makes k swaps and applies local search to the resulting solution.
 
-## 15. Compared Methods and Hypothesis Tests（約 30 秒・累計 7:15）
+## 15. Compared Methods and Hypothesis Tests（約 30 秒・累計 7:20）
 
 For each of ILS and Memetic, we use three versions: without operators, with PR-k, and with PR. That makes six methods.
 
@@ -145,11 +145,11 @@ We test both hypotheses on high-stability HV. Hypothesis 1 is supported if ILS s
 
 Now, the computational experiments.
 
-## 17. Experimental Setup（約 10 秒・累計 7:30）
+## 17. Experimental Setup（約 10 秒・累計 7:35）
 
 We built eight scenarios by delaying a single operation in five benchmark instances, and ran each method ten times at each of the ten weights.
 
-## 18. High-Stability HV: Pareto Fronts in Scenario ta21L（約 35 秒・累計 8:05）
+## 18. High-Stability HV: Pareto Fronts in Scenario ta21L（約 35 秒・累計 8:10）
 
 First, the Pareto fronts in scenario ta21L. The star marks S p, and the shaded area is the high-stability region.
 
@@ -157,7 +157,7 @@ First, the Pareto fronts in scenario ta21L. The star marks S p, and the shaded a
 
 〔右〕In panel b, with PR, Memetic's front catches up with that of ILS, while ILS improves only slightly.
 
-## 19. High-Stability HV: All 8 Scenarios (Hypothesis Tests)（約 45 秒・累計 8:50）
+## 19. High-Stability HV: All 8 Scenarios (Hypothesis Tests)（約 45 秒・累計 8:55）
 
 This figure shows the high-stability HV in all eight scenarios, with the best value scaled to one. Orange is ILS, and green is Memetic.
 
@@ -165,7 +165,7 @@ This figure shows the high-stability HV in all eight scenarios, with the best va
 
 〔H2 の矢印〕For Hypothesis 2, look at how the green line rises. With the operators, Memetic improves in every scenario, again in every trial. So Hypothesis 2 is also supported.
 
-## 20. High-Stability HV: Effect of the Operators（約 35 秒・累計 9:25）
+## 20. High-Stability HV: Effect of the Operators（約 35 秒・累計 9:30）
 
 With the operators, Memetic rises from less than half of the best value to ninety percent or more, reaching the level of ILS in seven of the eight scenarios.
 
@@ -183,11 +183,11 @@ In terms of the final value, however, the operators raise that of Memetic to the
 
 Most other scenarios also show the same tendency.
 
-## 22. Outline (Part 4)（約 5 秒・累計 10:05）
+## 22. Outline (Part 4)（約 5 秒・累計 10:10）
 
 Finally, the conclusions.
 
-## 23. Summary（約 35 秒・累計 10:40）
+## 23. Summary（約 35 秒・累計 10:45）
 
 To summarize.
 

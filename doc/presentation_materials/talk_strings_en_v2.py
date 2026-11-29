@@ -63,7 +63,7 @@ REPLACE = {
     "Crossover in **population-based search** makes jumps rather than small changes from $S_p$, so "
     "**trajectory-based search**, changing $S_p$ little by little, attains a **larger high-stability HV**":
         "**Trajectory-based search has a larger**\v**high-stability HV than population-based**\n"
-        "– crossover jumps far from $S_p$; trajectory-based\vsearch changes $S_p$ little by little",
+        "– crossover makes a large change in one step;\vtrajectory-based search changes $S_p$ little by little",
     "Equipping **population-based search** with a move toward $S_p$ (a **stability-inducing operator**) "
     "yields small-change solutions on the way, so **its high‑stability HV rises**":
         "**Stability-inducing operators raise the**\v**high-stability HV of population-based search**\n"
