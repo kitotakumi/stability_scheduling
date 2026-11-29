@@ -1,7 +1,7 @@
 # APIEMS 2026 発表原稿（英語版 v2）
 
 対象のスライドは `APIEMS2026_presentation_v2.pptx` の本編（1〜25 枚目）です。
-全体で約 1,248 語あり，1 分 120 語で読むと約 10 分 50 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
+全体で約 1,252 語あり，1 分 120 語で読むと約 10 分 55 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
 各スライドの見出しの秒数は同じ速さで数えた目安で，累計はそこまでの合計です。
 
 **通しで計るときの区切り**
@@ -11,7 +11,7 @@
 | 10 枚目：1 章（仮説）の終わり | 4:25 |
 | 15 枚目：2 章（比較手法と検定）の終わり | 7:10 |
 | 21 枚目：3 章（追加の評価）の終わり | 10:00 |
-| 24 枚目：最後（限界と今後の課題） | 10:50 |
+| 24 枚目：最後（限界と今後の課題） | 10:55 |
 
 **読み方**
 
@@ -173,13 +173,13 @@ ILS is already near the best value in six of the eight scenarios, and improves o
 
 So the operators help only where the search without them falls short of the best value.
 
-## 21. Additional Evaluation: Overall HV over Time（約 40 秒・累計 10:00）
+## 21. Additional Evaluation: Overall HV over Time（約 45 秒・累計 10:00）
 
 〔左の図〕Apart from the hypotheses, this figure shows the overall HV, the quality of the whole front, over computation time, in four scenarios.
 
-In all four, ILS rises first. Memetic lags, and the operators slow it further, because they add computation time.
+In all four, ILS rises first, and Memetic later. The operators delay Memetic further, because they add computation time.
 
-In terms of the final value, however, the operators lift Memetic to the top, while ILS barely changes.
+In terms of the final value, however, the operators raise that of Memetic to the highest, but barely change that of ILS.
 
 Most other scenarios also show the same tendency. So the best method depends on whether speed or the final value matters.
 
@@ -187,7 +187,7 @@ Most other scenarios also show the same tendency. So the best method depends on 
 
 Finally, the conclusions.
 
-## 23. Summary（約 35 秒・累計 10:35）
+## 23. Summary（約 35 秒・累計 10:40）
 
 To summarize.
 
@@ -197,7 +197,7 @@ Second, Hypothesis 2 was supported. Stability-inducing operators raise the high-
 
 Third, on choosing a method. For whole-front quality, use population-based search with the operators. For high-stability quality, use trajectory-based search, or population-based search with the operators. For short computation times, use trajectory-based search.
 
-## 24. Limitations and Future Work（約 15 秒・累計 10:50）
+## 24. Limitations and Future Work（約 15 秒・累計 10:55）
 
 These conclusions hold under the conditions of this experiment, such as single-operation delays and one method for each structure. Re-examining them under other conditions is future work.
 

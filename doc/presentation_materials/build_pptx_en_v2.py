@@ -98,11 +98,11 @@ def s_anytime():
     rx = fx + fw + 0.3
     rw = SW - ML - rx
     B._text(s, rx, TOP, rw, 0.42, "Speed of rise", FS_HEAD, color=B.BLUE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    B._bul(s, rx, TOP + 0.5, rw, ["ILS rises first; Memetic lags,\nslowed further by the operators"],
+    B._bul(s, rx, TOP + 0.5, rw, ["ILS rises first, Memetic later;\nthe operators delay it further"],
            size=FS_BODY, gap=6)
     B._divider(s, rx, TOP + 1.3, rw)
     B._text(s, rx, TOP + 1.47, rw, 0.42, "Final value", FS_HEAD, color=B.BLUE, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    B._bul(s, rx, TOP + 1.97, rw, ["The operators lift Memetic's\nfinal value to the top;\nILS barely changes"],
+    B._bul(s, rx, TOP + 1.97, rw, ["The operators raise Memetic's\nfinal value to the highest,\nbut barely change ILS's"],
            size=FS_BODY, gap=6)
 
 
