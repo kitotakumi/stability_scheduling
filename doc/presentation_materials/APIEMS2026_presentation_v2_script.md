@@ -1,7 +1,7 @@
 # APIEMS 2026 発表原稿（英語版 v2）
 
 対象のスライドは `APIEMS2026_presentation_v2.pptx` の本編（1〜25 枚目）です。
-全体で約 1,264 語あり，1 分 120 語で読むと約 11 分 00 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
+全体で約 1,256 語あり，1 分 120 語で読むと約 10 分 55 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
 各スライドの見出しの秒数は同じ速さで数えた目安で，累計はそこまでの合計です。
 
 **通しで計るときの区切り**
@@ -9,9 +9,9 @@
 | 区切り | 累計の目安 |
 |---|---|
 | 10 枚目：1 章（仮説）の終わり | 4:30 |
-| 15 枚目：2 章（比較手法と検定）の終わり | 7:20 |
+| 15 枚目：2 章（比較手法と検定）の終わり | 7:15 |
 | 21 枚目：3 章（追加の評価）の終わり | 10:05 |
-| 24 枚目：最後（限界と今後の課題） | 11:00 |
+| 24 枚目：最後（限界と今後の課題） | 10:55 |
 
 **読み方**
 
@@ -117,17 +117,17 @@ Stability is measured by the sequence deviation D, the sum of rank differences f
 
 We combine the makespan and D into a weighted sum F, sweep the weight lambda, and evaluate all non-dominated solutions by HV.
 
-## 13. Trajectory-Based vs. Population-Based Search（約 40 秒・累計 5:55）
+## 13. Trajectory-Based vs. Population-Based Search（約 40 秒・累計 5:50）
 
 We compare one method from each structure.
 
-〔左〕For trajectory-based search, we use iterated local search, ILS. Starting from S p, it repeats perturbation and local search, and accepts a new solution if F improves.
+〔左〕For trajectory-based search, we use iterated local search, ILS. Starting from S p, it repeats perturbation and local search.
 
 〔右〕For population-based search, we use a memetic algorithm, a GA with local search on each individual.
 
 To isolate the effect of structure, both share the same local search with the N5 neighborhood, the same objective F, and the same S p.
 
-## 14. Proposed: Stability-Inducing Operators via Path Relinking (PR)（約 55 秒・累計 6:50）
+## 14. Proposed: Stability-Inducing Operators via Path Relinking (PR)（約 55 秒・累計 6:45）
 
 Our stability-inducing operators use path relinking, PR. Usually, PR links two good solutions. We instead link the current solution with S p, so the operators move solutions toward S p.
 
@@ -135,21 +135,21 @@ Our stability-inducing operators use path relinking, PR. Usually, PR links two g
 
 〔左の図〕PR returns the solution with the smallest F on this path. PR-k is a lighter version to reduce computation time. It does not evaluate the solutions on the path. It makes k swaps and applies local search to the resulting solution.
 
-## 15. Compared Methods and Hypothesis Tests（約 30 秒・累計 7:20）
+## 15. Compared Methods and Hypothesis Tests（約 30 秒・累計 7:15）
 
 For each of ILS and Memetic, we use three versions: without operators, with PR-k, and with PR. That makes six methods.
 
 We test both hypotheses on high-stability HV. Hypothesis 1 is supported if ILS significantly exceeds Memetic in all scenarios. Hypothesis 2 is supported if Memetic with PR-k and Memetic with PR each significantly exceed Memetic in all scenarios.
 
-## 16. Outline (Part 3)（約 5 秒・累計 7:20）
+## 16. Outline (Part 3)（約 5 秒・累計 7:15）
 
 Now, the computational experiments.
 
-## 17. Experimental Setup（約 10 秒・累計 7:35）
+## 17. Experimental Setup（約 10 秒・累計 7:30）
 
 We built eight scenarios by delaying a single operation in five benchmark instances, and ran each method ten times at each of the ten weights.
 
-## 18. High-Stability HV: Pareto Fronts in Scenario ta21L（約 35 秒・累計 8:10）
+## 18. High-Stability HV: Pareto Fronts in Scenario ta21L（約 35 秒・累計 8:05）
 
 First, the Pareto fronts in scenario ta21L. The star marks S p, and the shaded area is the high-stability region.
 
@@ -157,7 +157,7 @@ First, the Pareto fronts in scenario ta21L. The star marks S p, and the shaded a
 
 〔右〕In panel b, with PR, Memetic's front catches up with that of ILS, while ILS improves only slightly.
 
-## 19. High-Stability HV: All 8 Scenarios (Hypothesis Tests)（約 45 秒・累計 8:55）
+## 19. High-Stability HV: All 8 Scenarios (Hypothesis Tests)（約 45 秒・累計 8:50）
 
 This figure shows the high-stability HV in all eight scenarios, with the best value scaled to one. Orange is ILS, and green is Memetic.
 
@@ -165,7 +165,7 @@ This figure shows the high-stability HV in all eight scenarios, with the best va
 
 〔H2 の矢印〕For Hypothesis 2, look at how the green line rises. With the operators, Memetic improves in every scenario, again in every trial. So Hypothesis 2 is also supported.
 
-## 20. High-Stability HV: Effect of the Operators（約 35 秒・累計 9:30）
+## 20. High-Stability HV: Effect of the Operators（約 35 秒・累計 9:25）
 
 With the operators, Memetic rises from less than half of the best value to ninety percent or more, reaching the level of ILS in seven of the eight scenarios.
 
@@ -183,11 +183,11 @@ In terms of the final value, however, the operators raise that of Memetic to the
 
 Most other scenarios also show the same tendency.
 
-## 22. Outline (Part 4)（約 5 秒・累計 10:10）
+## 22. Outline (Part 4)（約 5 秒・累計 10:05）
 
 Finally, the conclusions.
 
-## 23. Summary（約 35 秒・累計 10:45）
+## 23. Summary（約 35 秒・累計 10:40）
 
 To summarize.
 
@@ -197,7 +197,7 @@ Second, Hypothesis 2 was supported. Stability-inducing operators raise the high-
 
 Third, on choosing a method. For whole-front quality, use population-based search with the operators. For high-stability quality, use trajectory-based search, or population-based search with the operators. For short computation times, use trajectory-based search.
 
-## 24. Limitations and Future Work（約 15 秒・累計 11:00）
+## 24. Limitations and Future Work（約 15 秒・累計 10:55）
 
 These conclusions hold under the conditions of this experiment, such as single-operation delays and one method for each structure. Re-examining them under other conditions is future work.
 
