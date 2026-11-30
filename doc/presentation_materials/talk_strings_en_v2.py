@@ -112,7 +112,7 @@ REPLACE = {
         "**ILS**: already ≥ 98.5% of the best value in 6 of 8 scenarios\n"
         "Improves only in the other 2 (94% → 100%)",   # Holm 補正の結果は図の下の注（build_pptx_en_v2.py の _holm_note）
     "→ The operators take effect **where the structure alone falls short of the best value, closing the gap**":
-        "→ Operators help **only where the search without them falls short of the best value**",
+        "→ Operators help **only where the search without operators falls short of the best value**",
 
     # 追加の評価（全域 HV の推移）は build_pptx_en_v2.py の s_anytime で組む
 

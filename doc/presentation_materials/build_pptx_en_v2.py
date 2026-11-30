@@ -19,10 +19,9 @@ v2 は英語の発表の作りに合わせ，本文を句に縮めて文字を�
     全 8 シナリオの集計は予備の集計表。このファイルの関数）。3 章の章扉の項目もこれに合わせる
   - 予備の評価指標の詳細：AUC の項目で文献 [20] を引く（本編では AUC を説明しないので，AUC の文献はここで引く）
   - 仮説：主張を太字で書き，理由は字下げした一段小さい「– 」の行で添える
-  - ノート：読み上げ原稿（APIEMS2026_presentation_v2_script.md）を，スライドごとにノートに入れる。秒数・累計，
-    原稿の段落，区切り（あれば）の順に置き，組むときにノートに入れたスライドの主張の 1 文は「要点：」として末尾に
-    残す。〔 〕の合図・秒数・区切りは日本語のまま（話し手だけが見る）なので，スライドに日本語が残っていないかの
-    確かめの後に入れる
+  - ノート：読み上げ原稿（APIEMS2026_presentation_v2_script.md）の段落を，スライドごとにノートに入れる（区切りが
+    あれば末尾に置く）。組むときにノートに入るスライドの主張の 1 文は，原稿で置き換える。〔 〕の合図・区切りは
+    日本語のまま（話し手だけが見る）なので，スライドに日本語が残っていないかの確かめの後に入れる
 
 前提:  python make_talk_figures_en.py を先に実行（assets/ に英語版の図を生成）。
 再生成:  python build_pptx_en_v2.py          （pptx と同名の PDF も書き出す．PDF 不要なら --no-pdf）
@@ -239,27 +238,20 @@ def _paragraphs(lines):
 
 def _script_notes(prs, md_path=SCRIPT_MD):
     """読み上げ原稿の MD を，スライドごとにノートへ入れる（見出し「## N. 題名」の N がスライド番号）。
-    ノートは「秒数・累計 → 原稿の段落 → 区切り（あれば）→ 要点」の順。要点は slide_frame がノートに入れた
-    スライドの主張の 1 文。原稿のないスライドのノートは変えない。"""
+    ノートは原稿の段落で，区切り（あれば）を末尾に置く。slide_frame がノートに入れたスライドの主張の 1 文は
+    原稿で置き換える。原稿のないスライドのノートは変えない。"""
     with open(md_path, encoding="utf-8") as f:
         _preamble, slides, checkpoints = P.parse_script(f.read())
     for n, info in sorted(slides.items()):
         if not 1 <= n <= len(prs.slides):
             raise RuntimeError(f"_script_notes: 原稿のスライド {n} がない（スライドは {len(prs.slides)} 枚）")
-        paras = _paragraphs(info["lines"])
-        if not paras:
+        parts = _paragraphs(info["lines"])
+        if not parts:
             continue
-        slide = prs.slides[n - 1]
-        key = slide.notes_slide.notes_text_frame.text.strip() if slide.has_notes_slide else ""
-        out = [f"約 {info['sec']} 秒・累計 {info['cum']}", ""] if info["sec"] else []
-        for p in paras:
-            out += [p, ""]
         if n in checkpoints:
             label, cum = checkpoints[n]
-            out += [f"◆ 区切り：{label}（累計の目安 {cum}）", ""]
-        if key:
-            out.append("要点：" + key)
-        slide.notes_slide.notes_text_frame.text = "\n".join(out).rstrip()
+            parts.append(f"◆ 区切り：{label}（累計の目安 {cum}）")
+        prs.slides[n - 1].notes_slide.notes_text_frame.text = "\n\n".join(parts)
     return len(slides)
 
 

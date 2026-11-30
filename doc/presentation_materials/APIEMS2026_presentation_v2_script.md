@@ -1,7 +1,7 @@
 # APIEMS 2026 発表原稿（英語版 v2）
 
 対象のスライドは `APIEMS2026_presentation_v2.pptx` の本編（1〜25 枚目）です。
-全体で約 1,256 語あり，1 分 120 語で読むと約 10 分 55 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
+全体で約 1,257 語あり，1 分 120 語で読むと約 10 分 55 秒かかります（図を指す合図 1 つにつき 2 秒を含む）。
 各スライドの見出しの秒数は同じ速さで数えた目安で，累計はそこまでの合計です。
 
 **通しで計るときの区切り**
@@ -47,7 +47,7 @@ In this study, when a disruption occurs, we revise the pre-disruption schedule. 
 
 ## 4. Rescheduling and Stability（約 30 秒・累計 1:15）
 
-〔ガント〕Changing the job order on a machine after a delay, as in this Gantt chart, can shorten the makespan.
+〔ガント〕In this Gantt chart, an operation is delayed. Changing the job order on a machine can then shorten the makespan.
 
 〔右〕But on the shop floor, it causes problems like setup changeovers and reassigning workers.
 
@@ -171,7 +171,7 @@ With the operators, Memetic rises from less than half of the best value to ninet
 
 ILS is already near the best value in six of the eight scenarios, and improves only slightly in the other two.
 
-These results suggest that the operators help only where the search without them falls short of the best value.
+These results suggest that the operators help only where the search without operators falls short of the best value.
 
 ## 21. Additional Evaluation: Overall HV over Time（約 40 秒・累計 10:05）
 
