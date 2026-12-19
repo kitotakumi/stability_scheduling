@@ -36,6 +36,7 @@ import matplotlib  # noqa: E402
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
+from matplotlib.legend_handler import HandlerTuple  # noqa: E402
 from matplotlib.ticker import LogLocator, MaxNLocator, NullFormatter  # noqa: E402
 from PIL import Image  # noqa: E402
 
@@ -241,7 +242,7 @@ def _curve_label(ax, text, xc, gap_pt):
 # ====================================================================== 図2 ta21L の Pareto フロント
 
 FRONT_PROB = 'ta21_ta21_high'  # ta21L
-GHOST_LW, GHOST_ALPHA = 3.2, 0.30  # (b) に重ねる演算子なしの ILS（薄い帯）
+GHOST_LW, GHOST_ALPHA = 3.2, 0.30  # (b) に重ねる演算子なしの ILS・Memetic（薄い帯）
 FRONT_LW = 0.9
 
 
@@ -252,10 +253,13 @@ def _stair(ax, pf, xr, **kw):
 
 
 def fig2_front(S, prob=FRONT_PROB):
-    """発表 v2 の fig_front_v2 と同じ中身（各手法で全域 HV が中央値の試行の非劣解）を段幅で上下 2 段に。
+    """発表 v2 の fig_front_v2 と同じ中身（各手法で全域 HV が中央値の試行の非劣解）を段幅で左右に並べる。
 
     横軸は (b) の非劣解がすべて入る範囲で切る（(a) の Memetic の D が大きい側の点は右端の外に出て，
-    線だけが続く）。両パネルは同じ軸。(b) には (a) の ILS を薄い帯で重ねる。
+    線だけが続く）。両パネルは同じ軸で，縦軸の目盛の数字と軸ラベルは左のパネルにだけ付ける。(b) には (a) の
+    2 手法を薄い帯で重ね，Memetic が演算子でどこから動いたかと，演算子なしの ILS との重なりを読めるように
+    する（発表 v2 の図と同じ）。凡例は 2 本の帯を 1 項目（演算子なし）にまとめる。パネルの幅が段の半分ほどで
+    高安定領域の帯が狭いので，「高安定領域」は 2 行に分けて帯の見えている部分の中央に置く。
     """
     keys = ('ils_baseline', 'memetic_ls', 'ils_pr', 'memetic_pr')
     mt = {k: M.median_trial(S, prob, k) for k in keys}
@@ -280,8 +284,9 @@ def fig2_front(S, prob=FRONT_PROB):
                []),
               ('(b) PR を組み込む',
                [('ils_pr', 'ILS＋PR', C_ILS, M_ILS, S_ILS), ('memetic_pr', 'Memetic＋PR', C_MEM, M_MEM, S_MEM)],
-               [('ils_baseline', 'ILS（演算子なし）', C_ILS)])]
-    fig, axes = plt.subplots(2, 1, figsize=(COLW, 3.0), sharex=True, sharey=True)
+               [('ils_baseline', C_ILS), ('memetic_ls', C_MEM)])]
+    xlo = -0.03 * xhi
+    fig, axes = plt.subplots(1, 2, figsize=(COLW, 1.85), sharex=True, sharey=True)
     for ax, (title, strong, ghost) in zip(axes, panels):
         hs, ls_ = [], []
         for key, label, color, mk, s in strong:
@@ -291,27 +296,32 @@ def fig2_front(S, prob=FRONT_PROB):
             hs.append(Line2D([], [], color=color, lw=FRONT_LW, marker=mk, ms=np.sqrt(s), mfc=color,
                              mec='black', mew=0.3))
             ls_.append(label)
-        for key, label, color in ghost:
+        for key, color in ghost:
             _stair(ax, pf[key], xhi, color=color, lw=GHOST_LW, alpha=GHOST_ALPHA, zorder=2)
-            hs.append(Line2D([], [], color=color, lw=GHOST_LW, alpha=GHOST_ALPHA, solid_capstyle='butt'))
-            ls_.append(label)
+        if ghost:
+            hs.append(tuple(Line2D([], [], color=c, lw=GHOST_LW, alpha=GHOST_ALPHA, solid_capstyle='butt')
+                            for _k, c in ghost))
+            ls_.append('演算子なし')
         ax.axvspan(-1e9, p50, facecolor=BAND_FACE, lw=0, zorder=0)
         ax.axvline(p50, color=BAND_EDGE, lw=0.6, ls=':', zorder=1)
-        ax.text(p50 / 2, ymin - 0.085 * span, '高安定領域', ha='center', va='bottom', fontsize=FS,
-                color=BAND_EDGE)
+        ax.text((xlo + p50) / 2, ymin - 0.085 * span, '高安定\n領域', ha='center', va='bottom',
+                fontsize=FS, color=BAND_EDGE, linespacing=1.1)
         ax.plot([0], [init_ms], marker='*', ms=7.5, color='black', mew=0, zorder=7, clip_on=False)
-        ax.text(0.025 * xhi, init_ms, '$S_p$', ha='left', va='center', fontsize=FS_L)
-        ax.set_xlim(-0.03 * xhi, xhi)
+        # ★の右に 5pt 離して置く（データ座標で離すとパネルの幅で間隔が変わる）
+        ax.annotate('$S_p$', xy=(0, init_ms), xytext=(5, 0), textcoords='offset points',
+                    ha='left', va='center', fontsize=FS_L)
+        ax.set_xlim(xlo, xhi)
         ax.set_ylim(ymin - 0.10 * span, init_ms + 0.10 * span)
         ax.yaxis.set_major_locator(MaxNLocator(4))
         ax.set_title(title, loc='left')
-        ax.set_ylabel('総所要時間 $MS$')
+        ax.set_xlabel('順序偏差 $D$')
         ax.grid(color=GRID, lw=0.4)
         ax.set_axisbelow(True)
         despine(ax)
-        ax.legend(hs, ls_, loc='upper right', handlelength=2.2)
-    axes[1].set_xlabel('順序偏差 $D$')
-    fig.tight_layout(pad=0.3, h_pad=0.6)
+        ax.legend(hs, ls_, loc='upper right', handlelength=1.8,
+                  handler_map={tuple: HandlerTuple(ndivide=None, pad=0.3)})
+    axes[0].set_ylabel('総所要時間 $MS$')
+    fig.tight_layout(pad=0.3, w_pad=0.5)
     save(fig, 'fig2_front_ta21L.png')
 
 
