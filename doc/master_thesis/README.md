@@ -7,7 +7,7 @@
 - `guidelines/`：専攻の要項（日程・書式・予稿テンプレート・題目リスト・フォント埋め込み・研究資料の保存）
 - `reference_docs/`：参考にする既発表の論文・発表資料の写し（中の README に日付と版）
 - `yokou/`：予稿（構成案・原稿・docx 生成）
-- `honron/`：本論（構成案．原稿はこれから）
+- `honron/`：本論（構成案・章ごとの原稿 `chapters/`・docx と PDF を作る `make_docx_honron.py`・図を作る `make_figures_honron.py`・第 6 章の数値を出す `stats_ch6.py`・第 7 章の数値を出す `stats_ch7/`・付録を作る `stats_appendix.py`）
 
 ## 締切（Moodle に提出・遅刻は不可）
 

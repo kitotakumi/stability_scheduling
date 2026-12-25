@@ -3,7 +3,7 @@
 > 「>」で始まる行は本論に入れないメモ．
 > 本文では `[@キー]`・`[@キー1; @キー2]` で引用し，Word に流し込むときに初出順の番号 [1]，[1, 2] に置き換える．
 > 書式は予稿と同じ（著者, 題名, 誌名, 巻, 頁 (年).）．
-> 「要確認」の付いたものは，予稿・APIEMS 論文に載せていない新しい文献．書誌は記憶で書いたので，原典で確かめてから使う．
+> 書誌は公開の記録（DOI のあるものは Crossref）で確かめた（2026-12-23）．
 
 ## 再スケジューリング・安定性
 
@@ -11,10 +11,9 @@
 - rangsaritratsamee2004: Rangsaritratsamee, R., Ferrell Jr, W. G. and Kurz, M. B., Dynamic rescheduling that simultaneously considers efficiency and stability, Comput. Ind. Eng., Vol. 46, pp. 1-15 (2004).
 - zhang2013: Zhang, L., Gao, L. and Li, X., A hybrid genetic algorithm and tabu search for a multi-objective dynamic job shop scheduling problem, Int. J. Prod. Res., Vol. 51, pp. 3516-3531 (2013).
 - fattahi2010: Fattahi, P. and Fallahi, A., Dynamic scheduling in flexible job shop systems by considering simultaneously efficiency and stability, CIRP J. Manuf. Sci. Technol., Vol. 2, pp. 114-123 (2010).
-- pfeiffer2007: Pfeiffer, A., Kádár, B. and Monostori, L., Stability-oriented evaluation of rescheduling strategies by using simulation, Comput. Ind., Vol. 58, pp. 630-643 (2007).
+- pfeiffer2007: Pfeiffer, A., Kádár, B. and Monostori, L., Stability-oriented evaluation of rescheduling strategies, by using simulation, Comput. Ind., Vol. 58, pp. 630-643 (2007).
 - katragjini2013: Katragjini, K., Vallada, E. and Ruiz, R., Flow shop rescheduling under different types of disruption, Int. J. Prod. Res., Vol. 51, pp. 780-797 (2013).
-- gao2016: Gao, K. Z., Suganthan, P. N., Pan, Q.-K., Tasgetiren, M. F. and Sadollah, A., Artificial bee colony algorithm for scheduling and rescheduling fuzzy flexible job shop problem with new job insertion, Knowl.-Based Syst., Vol. 109, pp. 1-16 (2016).
-- valledor2022: Valledor, P., Gómez, A., Puente, J. and Fernández, I., Solving rescheduling problems in dynamic permutation flow shop environments with multiple objectives using the hybrid dynamic non-dominated sorting genetic II algorithm, Mathematics, Vol. 10, Article 2395 (2022).
+- valledor2022: Valledor, P., Gomez, A., Puente, J. and Fernandez, I., Solving rescheduling problems in dynamic permutation flow shop environments with multiple objectives using the hybrid dynamic non-dominated sorting genetic II algorithm, Mathematics, Vol. 10, Article 2395 (2022).
 - luo2025: Luo, J., El Baz, D., Xue, R., Hu, J. and Shi, L., A fully parallel multi-objective genetic algorithm for optimization of flexible shop floor production performance and schedule stability under dynamic environments, Ann. Oper. Res., Vol. 351, pp. 489-524 (2025).
 - bean1991: Bean, J. C., Birge, J. R., Mittenthal, J. and Noon, C. E., Matchup scheduling with multiple resources, release dates and disruptions, Oper. Res., Vol. 39, pp. 470-483 (1991).
 - abumaizar1997: Abumaizar, R. J. and Svestka, J. A., Rescheduling job shops under random disruptions, Int. J. Prod. Res., Vol. 35, pp. 2065-2082 (1997).
@@ -24,8 +23,7 @@
 - ouelhadj2009: Ouelhadj, D. and Petrovic, S., A survey of dynamic scheduling in manufacturing systems, J. Sched., Vol. 12, pp. 417-431 (2009).
 - andersson2006: Andersson, T., Solving the flight perturbation problem with meta heuristics, J. Heuristics, Vol. 12, pp. 37-53 (2006).
 
-> ouelhadj2009 は「再スケジューリングには主にメタヒューリスティクスが用いられる」の根拠に使わない．zhang2013 の引用では，ouelhadj2009 は動的スケジューリングでメタヒューリスティクスを扱った研究は少ないと指摘している（原典は未確認）．予測リアクティブ再スケジューリングの定義と動的スケジューリングの分類の出典として使う．
-> andersson2006 は要確認（research_document.md の追記で「全文を確認した」とある文献．著者名の表記（Andersson / Andersson Granberg）と題名を原典で確かめる）．
+> ouelhadj2009 は「再スケジューリングには主にメタヒューリスティクスが用いられる」の根拠に使わない．zhang2013 の引用では，ouelhadj2009 は動的スケジューリングでメタヒューリスティクスを扱った研究は少ないと指摘している（原典は未確認）．予測リアクティブスケジューリングの定義と動的スケジューリングの分類の出典として使う．
 
 ## JSP とメタヒューリスティクス
 
@@ -41,8 +39,6 @@
 - giffler1960: Giffler, B. and Thompson, G. L., Algorithms for solving production-scheduling problems, Oper. Res., Vol. 8, pp. 487-503 (1960).
 - neri2012: Neri, F. and Cotta, C., Memetic algorithms and memetic computing optimization: a literature review, Swarm Evol. Comput., Vol. 2, pp. 1-14 (2012).
 
-> garey1976・vanlaarhoven1992・taillard1994 は要確認．
-
 ## path relinking
 
 - glover2000: Glover, F., Laguna, M. and Martí, R., Fundamentals of scatter search and path relinking, Control Cybern., Vol. 29, pp. 653-684 (2000).
@@ -57,15 +53,11 @@
 - lopezibanez2014: López-Ibáñez, M. and Stützle, T., Automatically improving the anytime behaviour of optimisation algorithms, Eur. J. Oper. Res., Vol. 235, pp. 569-582 (2014).
 - deb2002: Deb, K., Pratap, A., Agarwal, S. and Meyarivan, T., A fast and elitist multiobjective genetic algorithm: NSGA-II, IEEE Trans. Evol. Comput., Vol. 6, pp. 182-197 (2002).
 
-> deb2002 は要確認．
-
 ## 実験（ベンチマーク問題・統計）
 
-- fisher1963: Fisher, H. and Thompson, G. L., Probabilistic learning combinations of local job-shop scheduling rules, Industrial Scheduling (Muth, J. F. and Thompson, G. L. eds.), Prentice-Hall, pp. 225-251 (1963).
+- fisher1963: Fisher, H. and Thompson, G. L., Probabilistic learning combinations of local job-shop scheduling rules, Industrial Scheduling, Prentice-Hall, pp. 225-251 (1963).
 - lawrence1984: Lawrence, S., Resource constrained project scheduling: an experimental investigation of heuristic scheduling techniques (Supplement), Graduate School of Industrial Administration, Carnegie-Mellon University (1984).
 - taillard1993: Taillard, E., Benchmarks for basic scheduling problems, Eur. J. Oper. Res., Vol. 64, pp. 278-285 (1993).
 - mann1947: Mann, H. B. and Whitney, D. R., On a test of whether one of two random variables is stochastically larger than the other, Ann. Math. Stat., Vol. 18, pp. 50-60 (1947).
 - holm1979: Holm, S., A simple sequentially rejective multiple test procedure, Scand. J. Stat., Vol. 6, pp. 65-70 (1979).
 - cliff1993: Cliff, N., Dominance statistics: ordinal analyses to answer ordinal questions, Psychol. Bull., Vol. 114, pp. 494-509 (1993).
-
-> この節の 6 件はすべて要確認（第 5 章で使う予定）．
