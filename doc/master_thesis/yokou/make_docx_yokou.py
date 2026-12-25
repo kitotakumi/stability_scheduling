@@ -3,8 +3,8 @@
 """yokou.md から修士論文予稿の docx（専攻テンプレート準拠）を生成し，Word で PDF を書き出す．
 
 usage: .venv/Scripts/python make_docx_yokou.py [--no-pdf]
-       既定で Word（Windows）により PDF を書き出し，ページ数・各段の下端・
-       フォントの埋め込み・見出し表の題目のはみ出しを表示する．
+       既定で Word（Windows）により PDF を書き出し，図を元の解像度に差し替えて，
+       ページ数・各段の下端・フォントの埋め込み・見出し表の題目のはみ出しを表示する．
 
 テンプレート（../guidelines/2.経営システム工学専攻修士論文予稿テンプレート2026.docx）の実測仕様:
   - 1 ページ目上部の題目・見出し表は 1 段のセクション，本文は 2 段（段間 425twips，段幅 4606twips）
@@ -49,7 +49,7 @@ PAGE_W, MAR, COL_GAP = 11906, 1134, 425
 TEXT_W = PAGE_W - MAR * 2                    # 9638
 COL_W = (TEXT_W - COL_GAP) // 2              # 4606
 
-TITLE_SZ = 16     # 見出し表の研究題目の文字サイズ（half-points）．9pt では欄に収まらないので 8pt（要：先生の了承）
+TITLE_SZ = 18     # 見出し表の研究題目の文字サイズ（half-points）．MS明朝 9pt（テンプレの指示）
 CELL_SZ = 18      # 見出し表の記入欄は MS明朝 9pt（テンプレの指示）
 TABLE_SZ = 16     # 本文中の表の文字 8pt
 EQ_SZ = 20        # 数式の基本サイズ 10pt（テンプレの指示）
@@ -342,6 +342,36 @@ def export_pdf(docx_path, pdf_path):
         word.Quit()
 
 
+def restore_images(pdf_path, paths):
+    """Word は PDF に書き出すときに図を 200 dpi に落とすので，元の画像に差し替える（位置と大きさは変えない）．"""
+    import fitz
+    from PIL import Image
+    d = fitz.open(pdf_path)
+    mid = d[0].rect.width / 2
+    shown = []      # 原稿に出てくる順＝ページ → 左段・右段 → 上から
+    for i, pg in enumerate(d):
+        info = sorted(pg.get_image_info(xrefs=True), key=lambda q: (q['bbox'][0] >= mid, q['bbox'][1]))
+        shown += [(i, q['xref'], q['bbox']) for q in info]
+    same = len(shown) == len(paths) and len({x for _i, x, _b in shown}) == len(shown)
+    for (_i, _x, (x0, y0, x1, y1)), path in zip(shown, paths):
+        w, h = Image.open(path).size
+        same = same and abs((x1 - x0) / (y1 - y0) / (w / h) - 1) < 0.01
+    if not same:
+        print(f'警告: PDF の図（{len(shown)} 点）が原稿の図（{len(paths)} 点）と合わないので，図を差し替えなかった')
+        d.close()
+        return
+    for (i, xref, _b), path in zip(shown, paths):
+        d[i].replace_image(xref, filename=path)
+    tmp = pdf_path + '.tmp'
+    d.save(tmp, garbage=3, deflate=True)
+    d.close()
+    os.replace(tmp, pdf_path)
+    d = fitz.open(pdf_path)
+    dpi = [round(q['width'] / (q['bbox'][2] - q['bbox'][0]) * 72) for pg in d for q in pg.get_image_info()]
+    d.close()
+    print(f'図を元の解像度に差し替えた: {len(paths)} 点，{min(dpi)}〜{max(dpi)} dpi')
+
+
 def check_pdf(pdf_path, header):
     import fitz
     d = fitz.open(pdf_path)
@@ -391,5 +421,6 @@ if __name__ == '__main__':
     if '--no-pdf' not in sys.argv:
         n = export_pdf(OUT, PDF)
         print(f'Word のページ数: {n}')
+        restore_images(PDF, [os.path.join(FIG_DIR, b[1]) for b in blocks if b[0] == 'fig'])
         check_pdf(PDF, header)
         print('pdf:', PDF)
