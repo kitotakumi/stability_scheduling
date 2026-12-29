@@ -8,6 +8,7 @@
 ## 再スケジューリング・安定性
 
 - wu1993: Wu, S. D., Storer, R. H. and Chang, P.-C., One-machine rescheduling heuristics with efficiency and stability as criteria, Comput. Oper. Res., Vol. 20, pp. 1-14 (1993).
+- hall2004: Hall, N. G. and Potts, C. N., Rescheduling for new orders, Oper. Res., Vol. 52, pp. 440-453 (2004).
 - rangsaritratsamee2004: Rangsaritratsamee, R., Ferrell Jr, W. G. and Kurz, M. B., Dynamic rescheduling that simultaneously considers efficiency and stability, Comput. Ind. Eng., Vol. 46, pp. 1-15 (2004).
 - zhang2013: Zhang, L., Gao, L. and Li, X., A hybrid genetic algorithm and tabu search for a multi-objective dynamic job shop scheduling problem, Int. J. Prod. Res., Vol. 51, pp. 3516-3531 (2013).
 - fattahi2010: Fattahi, P. and Fallahi, A., Dynamic scheduling in flexible job shop systems by considering simultaneously efficiency and stability, CIRP J. Manuf. Sci. Technol., Vol. 2, pp. 114-123 (2010).
@@ -21,9 +22,11 @@
 - sun2026: Sun, R., Cheng, G., Ding, Q. and Zhao, X., Impact of optimization scope on solution quality and stability in dynamic flexible job shop rescheduling, Comput. Ind. Eng., Vol. 215, Article 111943 (2026).
 - vieira2003: Vieira, G. E., Herrmann, J. W. and Lin, E., Rescheduling manufacturing systems: a framework of strategies, policies, and methods, J. Sched., Vol. 6, pp. 39-62 (2003).
 - ouelhadj2009: Ouelhadj, D. and Petrovic, S., A survey of dynamic scheduling in manufacturing systems, J. Sched., Vol. 12, pp. 417-431 (2009).
+- tanimizu2013: 谷水義隆, 小松悠介, 小澤知里, 岩村幸治, 杉村延広, 共進化遺伝的アルゴリズムを用いたリアクティブスケジューリング手法の拡張（オープンショップスケジューリング問題への適用と実験的評価）, 日本機械学会論文集 C 編, Vol. 79, pp. 2207-2220 (2013).
 - andersson2006: Andersson, T., Solving the flight perturbation problem with meta heuristics, J. Heuristics, Vol. 12, pp. 37-53 (2006).
 
-> ouelhadj2009 は「再スケジューリングには主にメタヒューリスティクスが用いられる」の根拠に使わない．zhang2013 の引用では，ouelhadj2009 は動的スケジューリングでメタヒューリスティクスを扱った研究は少ないと指摘している（原典は未確認）．予測リアクティブスケジューリングの定義と動的スケジューリングの分類の出典として使う．
+> ouelhadj2009 は「再スケジューリングには主にメタヒューリスティクスが用いられる」の根拠に使わない．zhang2013 の引用では，ouelhadj2009 は動的スケジューリングでメタヒューリスティクスを扱った研究は少ないと指摘している（原典は未確認）．予測リアクティブスケジューリングの定義と動的スケジューリングの分類の出典として使う．三つの分類（completely reactive，predictive-reactive，robust pro-active）は，これを引く Priore ら（AI EDAM, 2014）の序論の記述で確かめた．vieira2003 は著者の公開している原稿で確かめた．
+> tanimizu2013 は，動的スケジューリングをローリング，リアルタイム，リアクティブに分ける文（緒言）の出典として使う．J-STAGE で公開されている全文と書誌のページで確かめた．
 
 ## JSP とメタヒューリスティクス
 
@@ -32,6 +35,7 @@
 - vanlaarhoven1992: van Laarhoven, P. J. M., Aarts, E. H. L. and Lenstra, J. K., Job shop scheduling by simulated annealing, Oper. Res., Vol. 40, pp. 113-125 (1992).
 - nowicki1996: Nowicki, E. and Smutnicki, C., A fast taboo search algorithm for the job shop problem, Manage. Sci., Vol. 42, pp. 797-813 (1996).
 - taillard1994: Taillard, É. D., Parallel taboo search techniques for the job shop scheduling problem, ORSA J. Comput., Vol. 6, pp. 108-117 (1994).
+- lourenco1995: Lourenço, H. R., Job-shop scheduling: computational study of local search and large-step optimization methods, Eur. J. Oper. Res., Vol. 83, pp. 347-364 (1995).
 - lourenco2019: Lourenço, H. R., Martin, O. C. and Stützle, T., Iterated local search: framework and applications, Handbook of Metaheuristics, 3rd ed., Springer, pp. 129-168 (2019).
 - mladenovic1997: Mladenović, N. and Hansen, P., Variable neighborhood search, Comput. Oper. Res., Vol. 24, pp. 1097-1100 (1997).
 - bierwirth1995: Bierwirth, C., A generalized permutation approach to job shop scheduling with genetic algorithms, OR Spektrum, Vol. 17, pp. 87-92 (1995).
@@ -47,9 +51,15 @@
 
 ## 多目的最適化と評価
 
+- emmerich2018: Emmerich, M. T. M. and Deutz, A. H., A tutorial on multiobjective optimization: fundamentals and evolutionary methods, Nat. Comput., Vol. 17, pp. 585-609 (2018).
+- audet2021: Audet, C., Bigeon, J., Cartier, D., Le Digabel, S. and Salomon, L., Performance indicators in multiobjective optimization, Eur. J. Oper. Res., Vol. 292, pp. 397-422 (2021).
+- zhang2007: Zhang, Q. and Li, H., MOEA/D: a multiobjective evolutionary algorithm based on decomposition, IEEE Trans. Evol. Comput., Vol. 11, pp. 712-731 (2007).
 - zitzler1999: Zitzler, E. and Thiele, L., Multiobjective evolutionary algorithms: a comparative case study and the strength Pareto approach, IEEE Trans. Evol. Comput., Vol. 3, pp. 257-271 (1999).
 - marler2010: Marler, R. T. and Arora, J. S., The weighted sum method for multi-objective optimization: new insights, Struct. Multidiscip. Optim., Vol. 41, pp. 853-862 (2010).
 - ishibuchi2020: Ishibuchi, H., Pang, L. M. and Shang, K., A new framework of evolutionary multi-objective algorithms with an unbounded external archive, Proc. 24th European Conf. on Artificial Intelligence (ECAI 2020), IOS Press, pp. 283-290 (2020).
+- tanabe2024: Tanabe, R. and Li, K., Quality indicators for preference-based evolutionary multiobjective optimization using a reference point: a review and analysis, IEEE Trans. Evol. Comput., Vol. 28, pp. 1575-1589 (2024).
+- mohammadi2013: Mohammadi, A., Omidvar, M. N. and Li, X., A new performance metric for user-preference based multi-objective evolutionary algorithms, Proc. 2013 IEEE Congress on Evolutionary Computation (CEC 2013), pp. 2825-2832 (2013).
+- li2018: Li, K., Deb, K. and Yao, X., R-metric: evaluating the performance of preference-based evolutionary multiobjective optimization using reference points, IEEE Trans. Evol. Comput., Vol. 22, pp. 821-835 (2018).
 - lopezibanez2014: López-Ibáñez, M. and Stützle, T., Automatically improving the anytime behaviour of optimisation algorithms, Eur. J. Oper. Res., Vol. 235, pp. 569-582 (2014).
 - deb2002: Deb, K., Pratap, A., Agarwal, S. and Meyarivan, T., A fast and elitist multiobjective genetic algorithm: NSGA-II, IEEE Trans. Evol. Comput., Vol. 6, pp. 182-197 (2002).
 
