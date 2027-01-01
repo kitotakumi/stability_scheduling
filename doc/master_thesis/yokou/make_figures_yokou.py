@@ -3,7 +3,7 @@
 """修士論文 予稿（A4・2 段組・4 ページ）の図 1〜4 を生成する。
 
   figures/fig1_concept.png        図1 仮説の模式図（(a) 仮説 1・(b) 仮説 2）
-  figures/fig2_front_ta21L.png    図2 ta21L の Pareto フロント（(a) 演算子なし・(b) PR を組み込む）
+  figures/fig2_front_ta21L.png    図2 ta21L の Pareto フロント（(a) 安定性誘導演算子なし・(b) PR を組み込む）
   figures/fig3_highstab_all8.png  図3 全 8 シナリオの高安定 HV（各シナリオの最良値＝1）
   figures/fig4_anytime.png        図4 全域 HV の時間推移（ta21S・la36L）
   figures/_gray/                  上の 4 点のグレースケール版（白黒印刷での見え方の確認用）
@@ -258,7 +258,7 @@ def fig2_front(S, prob=FRONT_PROB):
     横軸は (b) の非劣解がすべて入る範囲で切る（(a) の Memetic の D が大きい側の点は右端の外に出て，
     線だけが続く）。両パネルは同じ軸で，縦軸の目盛の数字と軸ラベルは左のパネルにだけ付ける。(b) には (a) の
     2 手法を薄い帯で重ね，Memetic が演算子でどこから動いたかと，演算子なしの ILS との重なりを読めるように
-    する（発表 v2 の図と同じ）。凡例は 2 本の帯を 1 項目（演算子なし）にまとめる。パネルの幅が段の半分ほどで
+    する（発表 v2 の図と同じ）。凡例は 2 本の帯を 1 項目（(a) のフロント）にまとめる。パネルの幅が段の半分ほどで
     高安定領域の帯が狭いので，「高安定領域」は 2 行に分けて帯の見えている部分の中央に置く。
     """
     keys = ('ils_baseline', 'memetic_ls', 'ils_pr', 'memetic_pr')
@@ -279,7 +279,7 @@ def fig2_front(S, prob=FRONT_PROB):
               f'右端の外: {int((pf[k][:, 1] > xhi).sum())} 点） D={pf[k][:, 1].min():g}〜'
               f'{pf[k][:, 1].max():g}, MS={pf[k][:, 0].min():g}〜{pf[k][:, 0].max():g}')
 
-    panels = [('(a) 演算子なし',
+    panels = [('(a) 安定性誘導演算子なし',
                [('ils_baseline', 'ILS', C_ILS, M_ILS, S_ILS), ('memetic_ls', 'Memetic', C_MEM, M_MEM, S_MEM)],
                []),
               ('(b) PR を組み込む',
@@ -301,7 +301,7 @@ def fig2_front(S, prob=FRONT_PROB):
         if ghost:
             hs.append(tuple(Line2D([], [], color=c, lw=GHOST_LW, alpha=GHOST_ALPHA, solid_capstyle='butt')
                             for _k, c in ghost))
-            ls_.append('演算子なし')
+            ls_.append('(a) のフロント')
         ax.axvspan(-1e9, p50, facecolor=BAND_FACE, lw=0, zorder=0)
         ax.axvline(p50, color=BAND_EDGE, lw=0.6, ls=':', zorder=1)
         ax.text((xlo + p50) / 2, ymin - 0.085 * span, '高安定\n領域', ha='center', va='bottom',
