@@ -131,6 +131,8 @@ def main():
     for m in METHODS:
         print(f'  {m:16s}: {min(allmed[m]):.2f}〜{max(allmed[m]):.2f}')
     print('全手法・全シナリオでの f99 の中央値の最大:', max(max(v) for v in allmed.values()))
+    big = [(s, m, round(100 * r[3], 1)) for s in SCEN for m in METHODS for r in R[s][m] if r[3] > 0.10]
+    print(f'最後の 2 割での増加が 10% を超えた試行：{len(big)}/{len(SCEN) * len(METHODS) * 10} {big}')
 
 
 if __name__ == '__main__':

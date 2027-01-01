@@ -186,6 +186,15 @@ def main():
         for g, ms in grp.items():
             u = sorted({s for m in ms for s in cnt[m]}, key=SCEN.index)
             print(f'      {g} のいずれかが並ぶ：{len(u)} {u}')
+    print('\n[10b] 基準を 95〜99% に変えた場合の，最良に並ぶシナリオの数（5.5 節）')
+    for key, name in METRICS:
+        for th in (0.95, 0.96, 0.97, 0.98, 0.99):
+            n = {m: 0 for m, _ in METHODS}
+            for s in SCEN:
+                med = {m: np.median(D[(s, m, key)]) for m, _ in METHODS}
+                for m, _ in METHODS:
+                    n[m] += bool(med[m] >= th * max(med.values()))
+            print(f'  {name} {100 * th:.0f}%: ' + '；'.join(f'{LB[m]} {n[m]}' for m, _ in METHODS))
 
 
 def load_raw():

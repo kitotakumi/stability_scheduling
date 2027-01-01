@@ -26,7 +26,7 @@
 - andersson2006: Andersson, T., Solving the flight perturbation problem with meta heuristics, J. Heuristics, Vol. 12, pp. 37-53 (2006).
 
 > ouelhadj2009 は「再スケジューリングには主にメタヒューリスティクスが用いられる」の根拠に使わない．zhang2013 の引用では，ouelhadj2009 は動的スケジューリングでメタヒューリスティクスを扱った研究は少ないと指摘している（原典は未確認）．予測リアクティブスケジューリングの定義と動的スケジューリングの分類の出典として使う．三つの分類（completely reactive，predictive-reactive，robust pro-active）は，これを引く Priore ら（AI EDAM, 2014）の序論の記述で確かめた．vieira2003 は著者の公開している原稿で確かめた．
-> tanimizu2013 は，動的スケジューリングをローリング，リアルタイム，リアクティブに分ける文（緒言）の出典として使う．J-STAGE で公開されている全文と書誌のページで確かめた．
+> tanimizu2013 は，動的スケジューリングをローリング，リアルタイム，リアクティブに分ける文（緒言）と，ジョブ，リソース，オペレーションの定義（2・1）の出典として使う．J-STAGE で公開されている全文と書誌のページで確かめた．
 
 ## JSP とメタヒューリスティクス
 
@@ -42,6 +42,9 @@
 - bierwirth1996: Bierwirth, C., Mattfeld, D. C. and Kopfer, H., On permutation representations for scheduling problems, Parallel Problem Solving from Nature—PPSN IV, LNCS 1141, Springer, pp. 310-318 (1996).
 - giffler1960: Giffler, B. and Thompson, G. L., Algorithms for solving production-scheduling problems, Oper. Res., Vol. 8, pp. 487-503 (1960).
 - neri2012: Neri, F. and Cotta, C., Memetic algorithms and memetic computing optimization: a literature review, Swarm Evol. Comput., Vol. 2, pp. 1-14 (2012).
+
+> vanlaarhoven1992 は，JSP の定式化（3.1 節）の出典としても使う．著者らの公開している報告書（CWI Report OS-R8809，1988）の 1 節で確かめた．掲載版の全文は未確認．
+> 4.1.1 項の「JSP の GA で一般的な active スケジュール」は，Mattfeld の著書 Evolutionary Search and the Job Shop の公開されている PDF で確かめた．Fang ら（1993）と Bierwirth（1995）が Giffler と Thompson の方法でデコードしていること，MS が最小のスケジュールの少なくとも 1 つは active であること，active のほうが semi-active より MS が小さくなりやすいことが書かれている（2026-12-30）．
 
 ## path relinking
 

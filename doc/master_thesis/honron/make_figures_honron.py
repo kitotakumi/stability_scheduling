@@ -6,8 +6,12 @@
            fig1_2_plane.png          図 1.2 処理順序の変更量と MS の平面（模式図）
   第 2 章  fig2_1_hypotheses.png     図 2.1 仮説の模式図（(a) 仮説 1・(b) 仮説 2）
   第 3 章  fig3_1_d_example.png      図 3.1 順序偏差 D の計算例（1 台の機械）
-  第 4 章  fig4_1_pr_path.png        図 4.1 PR の経路の例（1 台の機械）
-  第 6 章  fig6_1_front_ta21L.png    図 6.1 ta21L の Pareto フロント（(a) 演算子なし・(b) PR）
+           fig3_2_hv.png             図 3.2 HV の例（点と参照点を対角の頂点とする長方形）
+  第 4 章  fig4_1_n5.png             図 4.1 クリティカルブロックと近傍の例（5 ジョブ・3 機械）
+           fig4_2_ppx.png            図 4.2 PPX の例（3 ジョブ・3 機械）
+           fig4_3_pr_path.png        図 4.3 PR の経路の例（1 台の機械）
+  第 5 章  fig5_1_hv.png             図 5.1 全域 HV と高安定 HV（模式図）
+  第 6 章  fig6_1_front_ta21L.png    図 6.1 ta21L の Pareto フロント（(a) 安定性誘導演算子なし・(b) PR）
            fig6_2_highstab_all8.png  図 6.2 全 8 シナリオの高安定 HV（各シナリオの最良値＝1）
            fig6_3_anytime.png        図 6.3 全域 HV の時間推移（ta21S・la36L）
   第 7 章  fig7_*.png                第 7 章の図（make_figures_ch7 を参照）
@@ -100,16 +104,16 @@ DELAY_OP, DELAY = (0, 1), 2                      # M2 の J1 が 2 だけ長く�
 SWAP_ORDER = {0: SP_ORDER[0], 1: SP_ORDER[1], 2: [(1, 0), (2, 1), (0, 2)]}  # M3 で J1 と J3 を入れ替え
 
 
-def _schedule(orders, dur=None, frozen=None, tr=0):
+def _schedule(orders, dur=None, frozen=None, tr=0, ptime=PTIME):
     """semi-active に開始時刻を決める。frozen の作業は時刻を固定し，それ以外は tr 以降に置く。"""
     dur = dur or {}
     frozen = frozen or {}
     start, end = {}, {}
     mpos = {m: 0 for m in orders}
-    jpos = [0] * len(ROUTES)
+    jpos = [0] * len(ptime)
     mfree = {m: 0 for m in orders}
-    jfree = [0] * len(ROUTES)
-    total = sum(len(r) for r in ROUTES)
+    jfree = [0] * len(ptime)
+    total = sum(len(p) for p in ptime)
     while len(end) < total:
         moved = False
         for m, seq in orders.items():
@@ -122,7 +126,7 @@ def _schedule(orders, dur=None, frozen=None, tr=0):
                 s, e = frozen[(j, k)]
             else:
                 s = max(mfree[m], jfree[j], tr)
-                e = s + dur.get((j, k), PTIME[j][k])
+                e = s + dur.get((j, k), ptime[j][k])
             start[(j, k)], end[(j, k)] = s, e
             mfree[m] = jfree[j] = e
             mpos[m] += 1
@@ -204,6 +208,9 @@ def fig1_1_gantt():
 
 # ====================================================================== 図 1.2 変更量と MS の平面（模式図）
 
+PX = np.array([0.05, 0.11, 0.18, 0.26, 0.35, 0.45, 0.56, 0.68, 0.82, 0.97])  # 図 1.2・図 5.1 の非劣解（中央値 0.40）
+
+
 def _plane(ax, xlabel, band_hi, star_ms=10.0):
     ax.axvspan(0, band_hi, facecolor=BAND_FACE, lw=0, zorder=0)
     ax.axvline(band_hi, color=BAND_EDGE, lw=0.8, ls=':', zorder=1)
@@ -224,7 +231,7 @@ def _plane(ax, xlabel, band_hi, star_ms=10.0):
 
 def fig1_2_plane():
     """第 1 章の平面の模式図。非劣解（●）の変更量の中央値を高安定領域の境界にする（定義と同じ形）。"""
-    px = np.array([0.05, 0.11, 0.18, 0.26, 0.35, 0.45, 0.56, 0.68, 0.82, 0.97])  # 中央値 0.40
+    px = PX
     py = F._front_curve(px)
     band = float(np.median(px))
     fig, ax = plt.subplots(figsize=(3.9, 2.55))
@@ -283,15 +290,16 @@ def fig2_1_hypotheses():
     save(fig, 'fig2_1_hypotheses.png')
 
 
-# ====================================================================== 図 3.1・図 4.1 の部品（1 台の機械の処理順序）
+# ====================================================================== 図 3.1・図 4.3 の部品（1 台の機械の処理順序）
 
 BOX_W, BOX_H = 0.78, 0.62
+FILL = '#CFCFCF'      # 図 3.1・第 4 章の図の灰色
 
 
 def _row(ax, y, ops, mismatch=(), bold=(), x0=0.0):
     """処理順序を 1 行の箱で描く。mismatch の位置は灰色，bold の位置は太枠。"""
     for i, op in enumerate(ops):
-        face = '#CFCFCF' if i in mismatch else 'white'
+        face = FILL if i in mismatch else 'white'
         ax.add_patch(Rectangle((x0 + i - BOX_W / 2, y - BOX_H / 2), BOX_W, BOX_H, facecolor=face,
                                edgecolor='black', lw=1.6 if i in bold else 0.7, zorder=3))
         ax.text(x0 + i, y, op, ha='center', va='center', fontsize=FS_L, zorder=4)
@@ -330,6 +338,168 @@ def fig3_1_d_example():
     print(f'  [図3.1] 順位の差 {diffs}，和 {sum(diffs)}')
 
 
+def fig3_2_hv():
+    """式 (3.5) の例。1 つの点の長方形を太枠で，ほかの点の長方形を細い線で描き，和集合を塗る。"""
+    p = np.array([(0.13, 0.74), (0.31, 0.45), (0.55, 0.28), (0.78, 0.17)])  # (D, MS)
+    r, k = (0.97, 0.94), 1
+    fig, ax = plt.subplots(figsize=(3.7, 2.6))
+    sx, sy = F._stair(p[:, 0], p[:, 1], r[0])
+    ax.fill_between(sx, sy, r[1], color='#D9D9D9', lw=0, zorder=1)
+    for i, (d, ms) in enumerate(p):
+        ax.add_patch(Rectangle((d, ms), r[0] - d, r[1] - ms, facecolor='none',
+                               edgecolor='black' if i == k else '#7A7A7A', lw=1.7 if i == k else 0.6,
+                               zorder=4 if i == k else 3))
+    d, ms = p[k]
+    for x, y in ((d, ms), r):  # 点 a と参照点 r の座標を軸へ下ろす
+        ax.plot([x, x], [0, y], color='#7A7A7A', lw=0.6, ls=(0, (1.5, 1.8)), zorder=2)
+        ax.plot([0, x], [y, y], color='#7A7A7A', lw=0.6, ls=(0, (1.5, 1.8)), zorder=2)
+    ax.scatter(p[:, 0], p[:, 1], s=22, color='black', lw=0, zorder=6)
+    ax.plot(*r, marker='x', ms=6.5, mew=1.5, color='black', zorder=6, clip_on=False)
+    ax.annotate('$\\mathbf{a}$', (d, ms), xytext=(-4, -3), textcoords='offset points', ha='right', va='top',
+                fontsize=FS_L)
+    ax.annotate('$\\mathbf{r}$（参照点）', r, xytext=(4, 4), textcoords='offset points', ha='right', va='bottom',
+                fontsize=FS_L)
+    ax.set_xlim(0, 1.04)
+    ax.set_ylim(0, 1.08)
+    ax.set_xticks([d, r[0]])
+    ax.set_xticklabels(['$a_2$', '$r_2$'], fontsize=FS_L)
+    ax.set_yticks([ms, r[1]])
+    ax.set_yticklabels(['$a_1$', '$r_1$'], fontsize=FS_L)
+    ax.set_xlabel('順序偏差 $D$')
+    ax.set_ylabel('総所要時間 $MS$')
+    despine(ax)
+    fig.tight_layout(pad=0.3)
+    save(fig, 'fig3_2_hv.png')
+
+
+# ====================================================================== 図 4.1 クリティカルブロックと近傍の例
+
+# 5 ジョブ・3 機械の例（総当たりで探した例）。クリティカルパスは 1 本で，2 作業と 5 作業のブロックからなる。番号は 0 始まり
+N5_ROUTES = [[1, 2, 0], [0, 2, 1], [0, 1, 2], [1, 0, 2], [1, 2, 0]]   # J1: M2→M3→M1，J2: M1→M3→M2，…
+N5_PTIME = [[2, 3, 3], [2, 3, 3], [2, 3, 2], [4, 4, 2], [3, 2, 2]]
+N5_SEQ = [[2, 1, 3, 0, 4], [3, 0, 4, 2, 1], [1, 0, 4, 3, 2]]          # 各機械の処理順序（ジョブ番号）
+
+
+def _critical_blocks(orders, start, end):
+    """4.1.2 項のたどり方でクリティカルな作業を求め，（その集合，各機械で 2 つ以上連続する列）を返す。"""
+    stack = [op for op in end if end[op] == max(end.values())]
+    crit = set()
+    while stack:
+        op = stack.pop()
+        if op in crit:
+            continue
+        crit.add(op)
+        j, k = op
+        prev = [(j, k - 1)] if k else []
+        for seq in orders.values():
+            if op in seq[1:]:
+                prev.append(seq[seq.index(op) - 1])
+        stack += [p for p in prev if end[p] == start[op]]
+    blocks = []
+    for m, seq in orders.items():
+        run = []
+        for op in seq + [None]:
+            if op in crit:
+                run.append(op)
+            else:
+                if len(run) > 1:
+                    blocks.append((m, run))
+                run = []
+    return crit, blocks
+
+
+def fig4_1_n5():
+    orders = {m: [(j, N5_ROUTES[j].index(m)) for j in seq] for m, seq in enumerate(N5_SEQ)}
+    st, en = _schedule(orders, ptime=N5_PTIME)
+    crit, blocks = _critical_blocks(orders, st, en)
+    pairs = [(m, p) for m, run in blocks for p in ([run[:2]] if len(run) == 2 else [run[:2], run[-2:]])]
+    swapped = {op for _, p in pairs for op in p}
+    ms = max(en.values())
+    fig, ax = plt.subplots(figsize=(4.9, 2.3))
+    gap, hh = 1.45, 0.36
+    for m, seq in orders.items():
+        y = (2 - m) * gap  # M1 を上に
+        for op in seq:
+            s, e = st[op], en[op]
+            ax.add_patch(Rectangle((s, y - hh), e - s, 2 * hh, facecolor=FILL if op in swapped else 'white',
+                                   edgecolor='black', lw=0.7, zorder=3, clip_on=False))
+            ax.text((s + e) / 2, y, f'J{op[0] + 1}', ha='center', va='center', fontsize=FS, zorder=5)
+    for m, run in blocks:
+        ax.add_patch(Rectangle((st[run[0]], (2 - m) * gap - hh), en[run[-1]] - st[run[0]], 2 * hh, facecolor='none',
+                               edgecolor='black', lw=2.0, zorder=6, clip_on=False))
+    for m, (a, b) in pairs:
+        y = (2 - m) * gap + hh + 0.06
+        ax.add_patch(FancyArrowPatch(((st[a] + en[a]) / 2, y), ((st[b] + en[b]) / 2, y), arrowstyle='<|-|>',
+                                     connectionstyle='arc3,rad=-0.45', mutation_scale=7, lw=0.9, color='black',
+                                     shrinkA=0, shrinkB=0, zorder=7))
+    ax.set_xlim(0, ms + 0.6)
+    ax.set_ylim(-0.62, 2 * gap + 1.0)
+    ax.set_yticks([2 * gap, gap, 0])
+    ax.set_yticklabels(['M1', 'M2', 'M3'])
+    ax.tick_params(axis='y', length=0)
+    ax.set_xticks(range(0, ms + 1, 2))
+    ax.set_xlabel('時刻')
+    for s_ in ('top', 'right', 'left'):
+        ax.spines[s_].set_visible(False)
+    fig.tight_layout(pad=0.3)
+    save(fig, 'fig4_1_n5.png')
+    name = lambda m, ops: f'M{m + 1}:' + '-'.join(f'J{j + 1}' for j, _ in ops)  # noqa: E731
+    print(f'  [図4.1] MS={ms}，クリティカルな作業 {len(crit)}，ブロック {[name(*b) for b in blocks]}，'
+          f'入れ替える組 {[name(*p) for p in pairs]}')
+
+
+# ====================================================================== 図 4.2 PPX の例
+
+PPX_P1 = [1, 3, 2, 2, 1, 3, 3, 1, 2]     # 3 ジョブ・3 機械（各ジョブ番号が 3 回）
+PPX_P2 = [2, 1, 1, 3, 2, 1, 3, 2, 3]
+PPX_FROM = [1, 2, 2, 1, 1, 2, 1, 2, 1]   # 子の各位置で，どちらの親から取るか
+
+
+def _ppx(p1, p2, source):
+    """4.3.1 項の PPX。子と，各親から子に取った位置の集合を返す。"""
+    rest = [list(enumerate(p1)), list(enumerate(p2))]
+    child, took = [], [set(), set()]
+    for s in source:
+        pos, job = rest[s - 1][0]
+        child.append(job)
+        took[s - 1].add(pos)
+        for r in rest:  # 両方の親から，そのジョブ番号の先頭のものを消す
+            r.pop(next(i for i, (_, g) in enumerate(r) if g == job))
+    return child, took
+
+
+def fig4_2_ppx():
+    child, took = _ppx(PPX_P1, PPX_P2, PPX_FROM)
+    assert sorted(child) == sorted(PPX_P1)
+    fig, ax = plt.subplots(figsize=(4.3, 2.0))
+    w, h = 0.80, 0.64
+    face = {1: 'white', 2: FILL}  # 親 1 は白，親 2 は灰色
+    ys = {'親 1': 3.1, '親 2': 2.1, '取る親': 1.15, '子': 0.3}
+    for s, lab, seq in ((1, '親 1', PPX_P1), (2, '親 2', PPX_P2)):
+        for i, g in enumerate(seq):
+            on = i in took[s - 1]
+            ax.add_patch(Rectangle((i - w / 2, ys[lab] - h / 2), w, h, facecolor=face[s], zorder=3,
+                                   edgecolor='black' if on else '#6E6E6E', lw=1.7 if on else 0.6))
+            ax.text(i, ys[lab], f'{g}', ha='center', va='center', fontsize=FS_L, zorder=4,
+                    color='black' if on else '#5A5A5A')
+    for i, (s, g) in enumerate(zip(PPX_FROM, child)):
+        ax.text(i, ys['取る親'], f'{s}', ha='center', va='center', fontsize=FS)
+        ax.add_patch(Rectangle((i - w / 2, ys['子'] - h / 2), w, h, facecolor=face[s], edgecolor='black', lw=0.8,
+                               zorder=3))
+        ax.text(i, ys['子'], f'{g}', ha='center', va='center', fontsize=FS_L, zorder=4)
+    for lab, y in ys.items():
+        ax.text(-0.75, y, lab, ha='right', va='center', fontsize=FS)
+    ax.set_xlim(-2.1, 8.55)
+    ax.set_ylim(-0.15, 3.55)
+    ax.set_aspect('equal')
+    ax.axis('off')
+    fig.tight_layout(pad=0.2)
+    save(fig, 'fig4_2_ppx.png')
+    print(f'  [図4.2] 親1 {PPX_P1}，親2 {PPX_P2}，取る親 {PPX_FROM}，子 {child}')
+
+
+# ====================================================================== 図 4.3 PR の経路の例
+
 def _pr_step(cur, sp, b):
     """4.4.1 項の入れ替え：位置 b に S_p で順位 b の作業を移す（その作業と，位置 b の作業を入れ替える）。"""
     a = cur.index(sp[b])
@@ -342,7 +512,7 @@ def _dev(cur, sp):
     return sum(abs(sp.index(op) - cur.index(op)) for op in sp)
 
 
-def fig4_1_pr_path():
+def fig4_3_pr_path():
     sp = ['J1', 'J2', 'J3', 'J4', 'J5']
     start = ['J3', 'J1', 'J2', 'J5', 'J4']
     rows = [start]
@@ -375,8 +545,46 @@ def fig4_1_pr_path():
     ax.set_aspect('equal')
     ax.axis('off')
     fig.tight_layout(pad=0.2)
-    save(fig, 'fig4_1_pr_path.png')
-    print('  [図4.1] ' + ' → '.join(''.join(r) + f'(D={_dev(r, sp)})' for r in rows))
+    save(fig, 'fig4_3_pr_path.png')
+    print('  [図4.3] ' + ' → '.join(''.join(r) + f'(D={_dev(r, sp)})' for r in rows))
+
+
+# ====================================================================== 図 5.1 全域 HV と高安定 HV（模式図）
+
+def fig5_1_hv():
+    """図 1.2 と同じ非劣解を，正規化した平面に描く。高安定 HV は D が境界より小さい非劣解のみで計算し，
+    参照点の D は境界の 1.02 倍に置く（5.4.3 項の定義どおり）。塗りは審査会スライドの図と同じ色。"""
+    py, band, ref = F._front_curve(PX), float(np.median(PX)), 1.1
+    fig, ax = plt.subplots(figsize=(4.1, 2.95))
+    ax.axvspan(0, band, facecolor=BAND_FACE, lw=0, zorder=0)
+    ax.axvline(band, color=BAND_EDGE, lw=0.8, ls=':', zorder=2)
+    sx, sy = F._stair(PX, py, ref)
+    ax.fill_between(sx, sy, ref, color=F.HV_FACE, lw=0, zorder=1)
+    inb = PX < band
+    hx, hy = F._stair(PX[inb], py[inb], 1.02 * band)
+    ax.fill_between(hx, hy, ref, color=F.HS_FACE, lw=0, zorder=1.5)
+    ax.step(np.r_[PX, ref], np.r_[py, py[-1]], where='post', color='#4D4D4D', lw=0.8, zorder=3)
+    ax.scatter(PX, py, s=20, color='#4D4D4D', lw=0, zorder=5)
+    for x in (1.02 * band, ref):
+        ax.plot([x], [ref], marker='x', ms=6.5, mew=1.5, color='black', zorder=6, clip_on=False)
+    ax.annotate('高安定 HV の参照点', (1.02 * band, ref), xytext=(0, 5), textcoords='offset points', ha='center',
+                va='bottom', fontsize=FS)
+    ax.annotate('全域 HV の参照点', (ref, ref), xytext=(5, 5), textcoords='offset points', ha='right',
+                va='bottom', fontsize=FS)
+    ax.text(0.235, 1.015, '高安定 HV', ha='center', va='center', fontsize=FS, zorder=6)
+    ax.text(0.76, 0.80, '全域 HV\n（高安定 HV の部分を含む）', ha='center', va='center', fontsize=FS, linespacing=1.3)
+    ax.text(band / 2, 0.02, '高安定領域', ha='center', va='bottom', fontsize=FS, color=BAND_EDGE)
+    ax.set_xlim(-0.02, 1.13)
+    ax.set_ylim(0, 1.13)
+    ax.set_xticks([0, band, ref])
+    ax.set_xticklabels(['0', '$P_{50}/\\overline{D}$', '1.1'])
+    ax.set_yticks([0, ref])
+    ax.set_yticklabels(['0', '1.1'])
+    ax.set_xlabel('正規化した順序偏差 $\\widetilde{D}$')
+    ax.set_ylabel('正規化した総所要時間 $\\widetilde{MS}$')
+    despine(ax)
+    fig.tight_layout(pad=0.3)
+    save(fig, 'fig5_1_hv.png')
 
 
 # ====================================================================== 図 6.1 ta21L の Pareto フロント
@@ -400,7 +608,7 @@ def fig6_1_front(S, prob=FRONT_PROB):
     for k in keys:
         print(f'    {k:14s} t{mt[k]:03d} 非劣解 {len(pf[k])} 点（D<P50: {int((pf[k][:, 1] < p50).sum())}，'
               f'右端の外: {int((pf[k][:, 1] > xhi).sum())}）')
-    panels = [('(a) 演算子なし',
+    panels = [('(a) 安定性誘導演算子なし',
                [('ils_baseline', 'ILS', C_ILS, M_ILS, S_ILS), ('memetic_ls', 'Memetic', C_MEM, M_MEM, S_MEM)],
                []),
               ('(b) PR を組み込んだ場合',
@@ -422,7 +630,7 @@ def fig6_1_front(S, prob=FRONT_PROB):
         if ghost:
             hs.append(tuple(Line2D([], [], color=c, lw=GHOST_LW, alpha=GHOST_ALPHA, solid_capstyle='butt')
                             for _k, c in ghost))
-            ls_.append('演算子なし')
+            ls_.append('安定性誘導演算子なし')
         ax.axvspan(-1e9, p50, facecolor=BAND_FACE, lw=0, zorder=0)
         ax.axvline(p50, color=BAND_EDGE, lw=0.8, ls=':', zorder=1)
         ax.text((xlo + p50) / 2, ymin - 0.085 * span, '高安定\n領域', ha='center', va='bottom',
@@ -534,7 +742,10 @@ def fig6_3_anytime(S):
 
 FIGS = [('fig1_1', lambda S: fig1_1_gantt()), ('fig1_2', lambda S: fig1_2_plane()),
         ('fig2_1', lambda S: fig2_1_hypotheses()), ('fig3_1', lambda S: fig3_1_d_example()),
-        ('fig4_1', lambda S: fig4_1_pr_path()), ('fig6_1', fig6_1_front), ('fig6_2', fig6_2_highstab),
+        ('fig3_2', lambda S: fig3_2_hv()),
+        ('fig4_1', lambda S: fig4_1_n5()), ('fig4_2', lambda S: fig4_2_ppx()),
+        ('fig4_3', lambda S: fig4_3_pr_path()), ('fig5_1', lambda S: fig5_1_hv()),
+        ('fig6_1', fig6_1_front), ('fig6_2', fig6_2_highstab),
         ('fig6_3', fig6_3_anytime)]
 NEEDS_DATA = {'fig6_1', 'fig6_2', 'fig6_3'}
 
